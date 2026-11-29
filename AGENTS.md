@@ -19,6 +19,8 @@ Use the skills in `.agents/skills/` for these tasks instead of improvising:
 - `rp2040-matrix-add-app` adds an app and its preview. The app rules are in `.agents/skills/rp2040-matrix-add-app/references/app-guide.md`.
 - `rp2040-matrix-deploy` flashes the firmware on a new board and deploys the apps.
 
+`.claude/skills` is a symlink to `.agents/skills` so Claude Code finds the same skills. Edit the skills in `.agents/skills/`.
+
 ## Rules
 
 - Apps import only `time`, `ws2812`, `touch`, `text`, `random` and `math`, and sleep on every pass of their main loop. They never read the BOOT button or use `machine` or `rp2`.
