@@ -46,10 +46,10 @@ mpremote connect list
 ```
 
 Run `mpremote exec "import sys; print(sys.version)" 2>&1 | tail -c 3000` only when no BOOTSEL volume
-is present and `connect list` shows exactly one `usbmodem` device. If it shows more than one, ask
-which is the board and use `mpremote connect <port> exec ...` instead. This check may soft-reset the
-board and stop the running app. Deploying already replaces that app, so it needs no extra
-permission. The `tail` keeps the output short, because a board running the factory test floods it.
+is present and `connect list` shows exactly one `usbmodem` device. If it shows more than one, ask the
+user to unplug the other devices and run the checks again, because `deploy.sh` uses the first device
+mpremote finds. This check may soft-reset the board and stop the running app. Deploying already
+replaces that app, so it needs no extra permission. The `tail` keeps the output short, because a board running the factory test floods it.
 
 Then read the results:
 
@@ -57,7 +57,7 @@ Then read the results:
 |---|---|---|
 | `/Volumes/RPI-RP2` exists | The board is in BOOTSEL mode. It may be new, or a working board that was put in BOOTSEL mode | Ask the user: flash MicroPython now (go to step 3), or unplug and reconnect without BOOT to check whether MicroPython is already installed (repeat step 2). If this session already showed that the board blocks the REPL, skip the reconnect option and go straight to step 3 |
 | A MicroPython version is printed | The board is ready | Go to step 4 |
-| `connect list` shows a `usbmodem` device, but `mpremote exec` says "no device found" | Your command sandbox is blocking the serial port, so the board is fine | Ask for permission to run the command outside the sandbox and repeat it. Do not blame the cable |
+| `connect list` shows a `usbmodem` device, but `mpremote exec` says "no device found", "failed to access" or that the port is busy | Your command sandbox is probably blocking the serial port, so the board is fine | Ask for permission to run the command outside the sandbox and repeat it. If it still fails, ask the user to close other serial programs (see Rules). Do not blame the cable |
 | `connect list` shows a `usbmodem` device, but `mpremote exec` fails with "could not enter raw repl" (the output may also show repeating "GPIO test" and "ADC test" lines) | The board runs a program that never lets the REPL in. On a new board this is the Waveshare factory test, which is normal. RESET only restarts it | Do not retry, and do not suggest RESET, reconnecting or closing serial programs. Tell the user the board is new and needs MicroPython installed, then go to step 3 |
 | No drive and no `usbmodem` device | The board is not connected, the cable carries no data, or the board runs other firmware without USB | Ask the user to reconnect it with a data cable, try another port and repeat the checks. If there is still nothing, ask them to hold BOOT while plugging in, then go to step 3 |
 
@@ -77,34 +77,27 @@ a) Ask the user to put the board in BOOTSEL mode: unplug the USB cable, hold the
    does not appear, try another cable or port, and make sure BOOT is held while plugging in.
 b) Run `./deploy.sh --firmware`. It copies the `.uf2` file from `firmware/` to the board, waits up
    to ten seconds for the board to restart and lists its files. macOS may show a "disk not ejected
-   properly" notice, which can be ignored.
-
-If the output contains `Operation not permitted` or another copy error, the command sandbox may be
-blocking access to the firmware volume. Ask permission to run the command outside the sandbox and
-repeat it. Do not troubleshoot this as a board restart problem.
-
+   properly" notice, which can be ignored. If the output contains `Operation not permitted` or
+   another copy error, the command sandbox may be blocking the firmware volume. Ask permission to
+   run the command outside the sandbox and repeat it. Do not treat this as a board restart problem.
 c) If the script reports that the board did not come back and there was no firmware copy error, wait
    a few seconds and repeat the MicroPython check from step 2. If the board still does not respond,
    ask the user to unplug and reconnect it. If the same "could not enter raw repl" failure or the
    factory output is still there after flashing, stop and report it. Do not loop.
-d) Continue with the next top-level step, 4. Deploy the apps.
+d) Go to step 4.
 
 ## 4. Deploy the apps
 
 Before the first deploy in this session, run `mpremote fs ls`. The script overwrites `main.py`,
-`lib/` and `apps/`. If the board holds other files, tell the user and ask before continuing.
+`app_index`, `lib/` and `apps/`. If the board holds anything else, tell the user and ask before
+continuing.
 
-Run `./deploy.sh --apps`. It copies `launcher.py` as `main.py`, then `lib/` and `apps/`, resets the
-saved app so the board starts on the first one, prints the file lists and restarts the board. The
-script prints every command it runs. Summarise the result and ignore the "File exists" lines from
-`mkdir`, which are harmless.
+Run `./deploy.sh --apps`. It copies `launcher.py` as `main.py`, resets the saved app so the board
+starts on the first one, copies `lib/` and `apps/`, prints the file lists and restarts the board.
+The script prints every command it runs. Summarize the result and ignore the "File exists" lines
+from `mkdir`, which are harmless.
 
-Check the command exit status and output. The script exits with a non-zero status if a required
-deployment command fails. If deployment fails, check the USB connection and whether the command
-sandbox can access the serial port. Ask permission to retry outside the sandbox if necessary.
-
-Report success only after confirming that the launcher, `lib/` and the apps are present on the
-board.
+If the script exits non-zero, check the USB connection and the sandbox, then retry once.
 
 ## 5. Verify
 
@@ -120,13 +113,11 @@ board.
 
 ## Jump to a specific app
 
-After a deploy the board starts on the first app. To go straight to another one, read the `APPS`
-list in `launcher.py`, count the app's position from 0 and confirm that `launcher.py` saves the
-current app in a file named `app_index`. Then run:
+After a deploy the board starts on the first app. To go straight to another one, use its position
+in the `APPS` list in `launcher.py`, counting from 0, as `<index>`:
 
 ```bash
-N=7   # replace 7 with the app's position in APPS, counting from 0
-mpremote exec "open('app_index','w').write('$N')"
+mpremote exec "open('app_index','w').write('<index>')"
 mpremote reset
 ```
 
@@ -137,8 +128,6 @@ The board then starts on that app until the next deploy.
 - Never run `./deploy.sh --firmware` without an explicit yes from the user and without
   `/Volumes/RPI-RP2` present.
 - Never delete files from the board without asking.
-- Never answer "could not enter raw repl" with RESET, a reconnect or closing serial programs. Those
-  fix a busy port, not a program that blocks the REPL.
 - Do not run `mpremote repl`. It keeps the USB port busy and blocks later commands. If a command
   reports a busy port, ask the user to close other serial programs such as Thonny, a serial monitor
   or another mpremote session.
