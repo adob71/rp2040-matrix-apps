@@ -48,7 +48,7 @@ Press BOOT to step through the apps in this order.
 
 ## Developers
 
-This repo is built to be used with an AI coding agent that supports [Agent Skills](https://agentskills.io). Tested on macOS with the command-line coding agents Claude Code, GitHub Copilot, OpenAI Codex, Cursor Agent and OpenCode.
+This repo is built to be used with an AI coding agent that supports [Agent Skills](https://agentskills.io). Tested on macOS with the CLI coding agents Claude Code, GitHub Copilot and OpenAI Codex.
 
 You also need a Mac, an RP2040-Matrix board and a USB Type-C data cable.
 
