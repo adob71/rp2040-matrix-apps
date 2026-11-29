@@ -4,12 +4,12 @@ Little MicroPython apps for the Waveshare RP2040-Matrix, a board with a 5×5 RGB
 
 ## Repository map
 
-- `apps/` has one file per app. `launcher.py` is installed on the board as `main.py` and runs them one at a time.
+- `apps/` has one file per app. `launcher.py`, in the repository root, is installed on the board as `main.py` and runs them one at a time.
 - `lib/` has the shared code: `ws2812.py` for the LEDs, `touch.py` for the touch pads, `text.py` for drawing text and `font.py` for the glyph data. `font.py` is generated, so never edit it by hand.
-- `fonts/` has the 3x5 pixel fonts (blocked, notched, rounded). `tools/make_font.py` converts one of them into `lib/font.py`: set `FONT` in the script, then run `python tools/make_font.py`.
-- `tools/` also has `make_preview.py`, which runs an app on the computer and records its GIF in `preview/`, plus `make_demo.sh` and `make_banner.py`.
+- `fonts/` has the 3x5 pixel fonts (blocked, notched, rounded). `tools/make_font.py` converts one of them into `lib/font.py`: set `FONT` in the script, then run `.venv/bin/python tools/make_font.py`.
+- `tools/` also has `make_preview.py`, which runs an app on the computer and records its GIF in `preview/`, `make_demo.sh`, which turns a `.mov` into a GIF in `demo/`, and `make_banner.py`, which draws `docs/banner.png`. Run the Python tools with `.venv/bin/python`.
 - `preview/` has the app preview GIFs, `demo/` the demo GIFs and `docs/` the board drawings, banner, RP2040 datasheet and board schematic (PDF).
-- `firmware/` has the MicroPython `.uf2` file, and `deploy.sh` copies everything to the board (`--firmware` or `--apps`).
+- `firmware/` has the MicroPython `.uf2` file. `deploy.sh --firmware` flashes it on a board in BOOTSEL mode, and `deploy.sh --apps` copies the launcher, `lib/` and `apps/` to the board and resets it.
 
 ## Skills
 
@@ -24,7 +24,7 @@ Use the skills in `.agents/skills/` for these tasks instead of improvising:
 ## Rules
 
 - Apps import only `time`, `ws2812`, `touch`, `text`, `random` and `math`, and sleep on every pass of their main loop. They never read the BOOT button or use `machine` or `rp2`.
-- The `APPS` list in `launcher.py` and the table in `README.md` stay in alphabetical order.
+- The `APPS` lists in `launcher.py` and `tools/make_preview.py` and the table in `README.md` stay in alphabetical order.
 - Ask before running `./deploy.sh --firmware` or deleting files on the board. Never leave `mpremote repl` open.
 - Do not commit unless asked. Use Conventional Commits with one short, specific line, such as `feat(skills): add rp2040-matrix-deploy skill`.
 - After changing the font or a font-dependent tool, regenerate `lib/font.py` and the affected previews.
