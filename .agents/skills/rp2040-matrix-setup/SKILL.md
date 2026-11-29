@@ -2,8 +2,9 @@
 name: rp2040-matrix-setup
 description: >-
   One-time setup of the macOS development environment for the RP2040-Matrix
-  apps repository. Installs mpremote using Homebrew, checks the repository,
-  finds the board over USB and verifies that MicroPython responds.
+  apps repository. Installs mpremote with Homebrew, checks the repository,
+  finds the board over USB, verifies that MicroPython responds and creates
+  the preview .venv.
   Use when a user is new to the repository, asks to set up or get started,
   install mpremote, connect the board, or reports "board not found" or
   mpremote errors. Run once per computer, and again in each new clone for the preview environment.
@@ -18,7 +19,7 @@ The goal is a working macOS development environment ready for the `rp2040-matrix
 Keep the setup simple and follow the steps in order. Stop at the first failure, except that a missing
 board (step 4) or unverified MicroPython (step 5) must not stop step 6, because the preview tooling
 needs no board. Run commands yourself and ask before installing software or interrupting a running
-application.
+app.
 
 This skill is for macOS only. Do not attempt Linux, Windows or WSL setup.
 
@@ -26,7 +27,7 @@ If a command fails because your command sandbox blocks the network, USB access o
 repository, ask permission to run it outside the sandbox and repeat it. Escalate only that one
 command.
 
-Placeholders in angle brackets, such as `<app-name>`, stand for real values. Write them without the
+Placeholders in angle brackets, such as `<port>`, stand for real values. Write them without the
 angle brackets.
 
 ## 1. Check the repository
@@ -64,17 +65,12 @@ mpremote --version 2>/dev/null || true
 
 Homebrew installs it in `$(brew --prefix)/bin`, which is `/opt/homebrew/bin` on Apple Silicon.
 
-- Homebrew does not have mpremote and no other copy exists: ask for permission, then run
-  `brew install mpremote`.
-- Homebrew does not have mpremote but another copy exists (for example under `~/.local/bin`): show
-  the path, explain that Homebrew manages mpremote in this project, ask before installing, then run
-  `brew install mpremote`. Check again which copy comes first.
-- Another copy comes first in the `which -a` list: show both paths and ask before changing anything.
-  If the user agrees to remove it, first work out what installed it from its path or from
-  `pipx list`. Use `pipx uninstall mpremote` for pipx. For pip, use the Python that owns that copy,
-  with `-y`: `/path/to/that/python -m pip uninstall -y mpremote`. Never uninstall from the
-  repository's `.venv`. If `$VIRTUAL_ENV` is set, tell the user that the virtual environment can
-  shadow the Homebrew copy.
+- Homebrew has no mpremote: ask, then run `brew install mpremote`.
+- Another copy comes before Homebrew's in `which -a` (for example pip or pipx under
+  `~/.local/bin`): show both paths and ask before removing it. Use `pipx uninstall mpremote` for
+  pipx, or `<python> -m pip uninstall -y mpremote` with the Python that owns that copy. Never
+  uninstall from the repository's `.venv`. If `$VIRTUAL_ENV` is set, say that the virtual
+  environment can shadow the Homebrew copy.
 
 Verify:
 
@@ -115,14 +111,12 @@ and `/dev/cu.debug-console`. Ignore them. Only a `usbmodem` device is the board.
 ## 5. Verify MicroPython
 
 Before running `mpremote exec`, explain that it may soft-reset the board and interrupt the running
-application. Ask once, before the first `mpremote exec` of this session, and do not ask again for the same check.
+app. Ask once, before the first `mpremote exec` of this session, and do not ask again for the same check.
 
-Use the actual USB serial port identified in step 4. Do not assume a fixed port name.
-
-For example, if the detected port is `/dev/cu.usbmodem101`:
+Use the `usbmodem` port found in step 4, such as `/dev/cu.usbmodem101`, as `<port>`:
 
 ```bash
-mpremote connect /dev/cu.usbmodem101 exec "import sys; print(sys.version)" 2>&1 | tail -c 3000
+mpremote connect <port> exec "import sys; print(sys.version)" 2>&1 | tail -c 3000
 ```
 
 The `tail` keeps the output short, because a board that runs a program printing nonstop (see below)
@@ -133,8 +127,7 @@ The output must identify MicroPython and show its version.
 If the command says "no device found", "failed to access" or that the port is busy, your command
 sandbox is probably blocking the serial port, because the board was just listed:
 1. Ask permission to retry the same command outside the command sandbox.
-2. If it still fails, ask the user to run `lsof /dev/cu.usbmodem101` in macOS Terminal. Replace the
-   example port with the actual detected port.
+2. If it still fails, ask the user to run `lsof <port>` in macOS Terminal.
 3. If `lsof` returns no process, ask the user to retry the version check directly in Terminal.
 4. If a process is identified, ask the user to close the corresponding application before retrying.
 
@@ -150,14 +143,14 @@ Do not report MicroPython as verified unless the version check succeeds.
 
 ## 6. Set up preview tooling
 
-The preview tool runs applications on the Mac and generates GIF previews without requiring the
+The preview tool runs apps on the Mac and generates GIF previews without requiring the
 physical board.
 
 Check whether the repository-local virtual environment exists and Pillow is available:
 
 ```bash
 if [ -x .venv/bin/python ]; then
-    .venv/bin/python -c "import PIL; from PIL import Image, ImageChops, ImageDraw, ImageFilter; print(PIL.__version__)"
+    .venv/bin/python -c "import PIL; print(PIL.__version__)"
 else
     echo "Preview environment not ready"
 fi
@@ -177,7 +170,7 @@ fi
 Verify:
 
 ```bash
-.venv/bin/python -c "import PIL; from PIL import Image, ImageChops, ImageDraw, ImageFilter; print(PIL.__version__)"
+.venv/bin/python -c "import PIL; print(PIL.__version__)"
 ```
 
 Do not install Pillow globally or use Homebrew for this dependency.
@@ -197,7 +190,6 @@ Give a short summary of the actual results:
 
 Next steps:
 
-1. The `rp2040-matrix-deploy` skill — install firmware if needed and deploy the apps.
-2. The `rp2040-matrix-add-app` skill, with a description of the app — create a new application.
-3. If the board blocks the REPL, hold BOOT while plugging it in, then use the
-   `rp2040-matrix-deploy` skill. It installs MicroPython.
+1. `rp2040-matrix-deploy`: installs MicroPython if needed (if the REPL is blocked, hold BOOT while
+   plugging the board in first) and deploys the apps.
+2. `rp2040-matrix-add-app`, with a description of the app: creates a new app.
