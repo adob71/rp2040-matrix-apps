@@ -56,7 +56,7 @@ Tested on macOS with these CLI coding agents:
 - GitHub Copilot
 - OpenAI Codex
 
-You also need a Mac, an RP2040-Matrix board and a USB Type-C data cable.
+You also need a Mac, an RP2040-Matrix board and a USB Type-C data cable, or a data adapter.
 
 ```bash
 git clone https://github.com/adob71/rp2040-matrix-apps.git && cd rp2040-matrix-apps
