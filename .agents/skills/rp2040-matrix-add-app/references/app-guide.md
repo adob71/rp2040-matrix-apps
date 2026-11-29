@@ -33,13 +33,13 @@ every pass.
 6. Keep touch apps responsive. Sleep `touch.POLL_MS` (10 ms) on each pass and use `time.ticks_ms()`
    timers for anything slower, as `apps/dice.py` does. A long sleep between frames makes touches
    feel laggy.
-7. Colours are `(R, G, B)` with 0 to 255 per channel. The library applies a low brightness by
+7. Colors are `(R, G, B)` with 0 to 255 per channel. The library applies a low brightness by
    default, so full-strength colors such as `(255, 0, 0)` are right.
 8. Name the file in lowercase, using letters, digits and underscores, starting with a letter. It
    must not be the name of another file in `apps/`, a library (`time`, `math`, `random`, `touch`,
-   `ws2812`), a MicroPython module (`machine`, `rp2`, `sys`, `os`, `gc`, `array`, `struct`,
-   `micropython`) or `main`, `launcher`, `boot`. The launcher imports apps by name, so a clash loads
-   the wrong module.
+   `ws2812`, `text`, `font`), a MicroPython module (`machine`, `rp2`, `sys`, `os`, `gc`, `array`,
+   `struct`, `micropython`) or `main`, `launcher`, `boot`. The launcher imports apps by name, so a
+   clash loads the wrong module.
 
 ## `ws2812` library
 
@@ -78,6 +78,15 @@ For apps that react to touch.
   finger has lifted. Call it on every pass of the loop.
 - `touch.POLL_MS` is 10 and is the sleep to use in a touch app's loop.
 - Do not use `pad.touched`. The preview tool does not support it.
+
+## `text` library
+
+For apps that show letters or digits, one character at a time.
+
+- `text.build_frame(char, color, level=1.0)` returns a frame with one 5×5 character from
+  `lib/font.py`. Unknown characters come out blank.
+- Its default `level` is 1.0, not 0.05, so pass an already dim color or `level=0.05` for
+  full-strength colors. `apps/name.py` shows a full word this way.
 
 ## `time` calls
 
@@ -188,9 +197,9 @@ while True:
 The `APPS` table at the top of `tools/make_preview.py` has one line per app:
 
 ```python
-"traffic": dict(ms=7000),
 "emoji":   dict(ms=3000, taps=[1000, 2000]),
 "life":    dict(ms=8000, seed=3),
+"traffic": dict(ms=7000),
 ```
 
 - `ms` is how many milliseconds of the app to record. For a loop, use the time of one full cycle:

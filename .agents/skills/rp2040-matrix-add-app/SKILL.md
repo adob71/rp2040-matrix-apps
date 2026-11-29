@@ -44,18 +44,18 @@ place and redo step 5. Redo step 6 only if the app's description changed.
 
 ## 2. Choose the name
 
-Pick one short lowercase name made of letters, digits and underscores that starts with a letter,
-such as `traffic`. Name what you see on the board: singular when one thing is shown at a time
-(`heart`), plural when several are (`eyes`). The name must follow rule 8 of the app guide. Run
-`ls apps/` first. Tell the user which name you chose.
+Pick one short lowercase name, such as `traffic`, that follows rule 8 of the app guide. Name what
+you see on the board: singular when one thing is shown at a time (`heart`), plural when several are
+(`eyes`). Run `ls apps/` first. Tell the user which name you chose.
 
 ## 3. Write the app
 
-Read `references/app-guide.md`, then the existing app closest to the request: `apps/identicon.py` or
-`apps/eyes.py` for fixed frames, `apps/emoji.py` for touch, `apps/dice.py` for touch with timing,
-`apps/rain.py` or `apps/life.py` for computed frames. Write `apps/<app-name>.py` in the same style,
-with settings in capitals at the top, short comments and no leftover debug output. The app must show
-something immediately and its main loop must sleep.
+Read `references/app-guide.md`, then the existing app closest to the request: `apps/eyes.py` or
+`apps/heart.py` for fixed frames, `apps/emoji.py` or `apps/identicon.py` for touch, `apps/dice.py`
+for touch with timing, `apps/rain.py` or `apps/life.py` for computed frames and `apps/name.py` for
+text. Write `apps/<app-name>.py` in the same style, with settings in capitals at the top, short
+comments and no leftover debug output. The app must show something immediately and its main loop
+must sleep.
 
 ## 4. Register the app
 
@@ -74,9 +74,7 @@ The preview generator requires Pillow in `.venv`.
 Check that the virtual environment exists and Pillow is available:
 
 ```bash
-.venv/bin/python -c "from PIL import Image, ImageChops, ImageDraw, ImageFilter" \
-  && echo "Pillow OK" \
-  || echo "Pillow or .venv missing"
+.venv/bin/python -c "import PIL; print(PIL.__version__)" || echo "Pillow or .venv missing"
 ```
 
 If it says missing, stop and run step 6 of the `rp2040-matrix-setup` skill.
@@ -115,21 +113,20 @@ whether it matches what they pictured. Adjust until they are happy.
 Add one row to the table under `## Apps` in `README.md`, at the alphabetical position:
 
 ```markdown
-| traffic | Red, green and yellow lights in turn | ![traffic](preview/traffic.gif) |
+| traffic | Red, green and yellow lights in turn | <img src="preview/traffic.gif" width="100"> | |
 ```
 
-The description is short, starts with a capital letter, has no full stop and uses "Touch to ..." for
-apps that react to touch.
+The description is short, starts with a capital letter, has no period and uses "Touch to ..." for
+apps that react to touch. Leave the Demo column empty.
 
 ## 7. Report and hand over
 
-Summarise the files actually changed. State the app's position in the `APPS` list counting from 0, after your final edit, and say if it
-changed which app is first. Offer to
-put it on the board with `rp2040-matrix-deploy`. Do not deploy or commit unless the user asks.
+Summarize the files actually changed. State the app's position in the `APPS` list after your final
+edit, counting from 0, and say if it changed which app is first. Offer to put it on the board with
+`rp2040-matrix-deploy`. Do not deploy or commit unless the user asks.
 
 ## Rules
 
 - Do not edit `lib/`, `deploy.sh` or other apps to add an app. If the idea needs something the
   libraries cannot do, say so and ask before changing them.
-- Never run deploy commands or touch the board in this skill.
 - Keep the app in one file and keep it readable, because other people will copy it as an example.
