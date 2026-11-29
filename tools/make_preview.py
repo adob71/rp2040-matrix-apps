@@ -1,13 +1,13 @@
-"""Make README GIFs by running an app on your computer.
+"""Record an app's preview GIF in preview/ by running it on the computer.
 
-The apps only use three modules from the board: time, ws2812 and touch. Here
-they are replaced by stand-ins with a fake clock that record every frame the
-app shows, so the app's own code decides what the GIF contains.
+The apps use three board modules: time, ws2812 and touch. Here they are
+replaced by stand-ins with a fake clock that record every frame the app
+shows, so the app's own code decides what the GIF contains.
 
 Usage:
-    python3 tools/make_preview.py emoji          # apps/emoji.py -> preview/emoji.gif
-    python3 tools/make_preview.py emoji dice     # several apps
-    python3 tools/make_preview.py all            # every app listed in APPS below
+    .venv/bin/python tools/make_preview.py emoji        # apps/emoji.py -> preview/emoji.gif
+    .venv/bin/python tools/make_preview.py emoji dice   # several apps
+    .venv/bin/python tools/make_preview.py all          # every app in APPS below
 """
 import random
 import runpy
@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / "lib"))
 # What to record for each app:
 #   ms    how many milliseconds of app time to record (one loop of the animation)
 #   taps  times (ms) at which a touch pad is "tapped", for apps that use touch
-#   seed  random seed, for apps with random behaviour (change it to get another run)
+#   seed  random seed, for apps with random behavior (change it to get another run)
 #   glow  False draws plain round LEDs without the soft glow; the glow looks nicer but
 #         makes GIFs with many frames 10-20x bigger, so it is off for those apps
 APPS = {
@@ -193,13 +193,14 @@ def make_gif(name, cfg):
     images[0].save(out, save_all=True, append_images=images[1:],
                    duration=durations, loop=0)
     print("%-7s %3d frames  %6.1f s  %7d bytes  -> %s" % (
-        name, len(images), sum(durations) / 1000.0, out.stat().st_size, out))
+        name, len(images), sum(durations) / 1000.0, out.stat().st_size, out.relative_to(ROOT)))
 
 
 def main():
     names = sys.argv[1:]
     if not names:
-        sys.exit("Usage: make_preview.py <app> [<app> ...] | all\nApps: " + " ".join(APPS))
+        sys.exit("Usage: .venv/bin/python tools/make_preview.py <app> [<app> ...] | all\n"
+                 "Apps: " + " ".join(APPS))
     if names == ["all"]:
         names = list(APPS)
     for n in names:

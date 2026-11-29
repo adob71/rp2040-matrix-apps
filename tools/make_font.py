@@ -1,10 +1,12 @@
-#!/usr/bin/env python3
-"""Convert a 3x5 pixel TTF into 5x5 MicroPython bitmap glyphs (lib/font.py).
+"""Convert a 3x5 pixel font in fonts/ into the 5x5 glyphs in lib/font.py.
 
-Usage: python3 tools/make_font.py   (edit FONT below to pick blocked/notched/rounded)
+Set FONT below to pick the blocked, notched or rounded font.
+
+Usage:
+    .venv/bin/python tools/make_font.py
 """
-
 from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -31,4 +33,4 @@ for c in CHARS:
 OUTPUT.write_text(
     '"""Generated font data. Do not edit manually."""\n\nGLYPHS = {\n' + "\n".join(lines) + "\n}\n"
 )
-print(f"Generated {len(CHARS)} glyphs (em size {size}) : {OUTPUT}")
+print(f"Wrote {OUTPUT.relative_to(ROOT)} ({len(CHARS)} glyphs, em size {size})")
