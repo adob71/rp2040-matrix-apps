@@ -42,7 +42,7 @@ Press BOOT to step through the apps in this order.
 | flag | Touch to raise and lower the red flag | <img src="preview/flag.gif" width="100"> | |
 | heart | Beating heart animation | <img src="preview/heart.gif" width="100"> | [▶️](demo/heart.gif) |
 | identicon | Touch to cycle through identicons | <img src="preview/identicon.gif" width="100"> | |
-| life | Game of Life from a random start | <img src="preview/life.gif" width="100"> | |
+| life | Game of Life from a fixed start | <img src="preview/life.gif" width="100"> | |
 | name | Spells a custom name in random colors | <img src="preview/name.gif" width="100"> | [▶️](demo/name.gif) |
 | rain | Falling green digital rain, Matrix-style | <img src="preview/rain.gif" width="100"> | [▶️](demo/rain.gif) |
 
