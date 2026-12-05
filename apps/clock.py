@@ -6,6 +6,7 @@ SIM_STEPS_PER_SECOND = 12        # one simulated hour passes each real second
 CHECK_MS = 10                    # check often enough for smooth steps
 RED = (255, 0, 0)
 BLUE = (0, 0, 255)
+
 # Each hand: hour, then 5 rows where '#' = lit.
 # The center is always lit white, so it is not drawn here.
 HANDS = [

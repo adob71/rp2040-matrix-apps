@@ -8,7 +8,8 @@ BLINKS = 5           # blinker cycles to show before starting over
 
 ALIVE = ws2812.pack(0, 0, 255)
 
-# runs for 21 generations, then settles as a blinker in the middle
+# The starting cells: 5 rows where '#' = alive.
+# It runs for 21 generations, then settles as a blinker in the middle.
 START = [
     "..#..",
     ".#..#",

@@ -4,6 +4,7 @@ import touch
 
 RED = (255, 0, 0)   # (R, G, B)
 
+# The flag: 5 rows where '#' = lit.
 FLAG = [
     ".#...",
     ".##..",

@@ -8,6 +8,7 @@ MAX_LEVEL = 0.08        # brightness at the peak of a beat, keep low
 CYCLE_MS = 1100         # length of one heartbeat cycle
 STEP_MS = 20            # time between brightness updates
 
+# The heart: 5 rows where '#' = lit.
 HEART = [
     ".#.#.",
     "#####",
