@@ -6,24 +6,99 @@ SIM_STEPS_PER_SECOND = 12        # one simulated hour passes each real second
 CHECK_MS = 10                    # check often enough for smooth steps
 RED = (255, 0, 0)
 BLUE = (0, 0, 255)
-HAND_ENDS = [
-    (2, 0), (3, 1), (4, 0), (4, 2), (3, 3), (4, 4),
-    (2, 4), (1, 3), (0, 4), (0, 2), (1, 1), (0, 0),
-]                                # 12 clock positions on the 5x5 grid
+# One hand per block: 5 rows ('#' = lit), from 12 o'clock round to 11.
+# 'o' marks the center, which is always lit white.
+HANDS = [
+    [                            # 12
+        "..#..",
+        "..#..",
+        "..o..",
+        ".....",
+        ".....",
+    ],
+    [                            # 1
+        ".....",
+        "...#.",
+        "..o..",
+        ".....",
+        ".....",
+    ],
+    [                            # 2
+        "....#",
+        "...#.",
+        "..o..",
+        ".....",
+        ".....",
+    ],
+    [                            # 3
+        ".....",
+        ".....",
+        "..o##",
+        ".....",
+        ".....",
+    ],
+    [                            # 4
+        ".....",
+        ".....",
+        "..o..",
+        "...#.",
+        ".....",
+    ],
+    [                            # 5
+        ".....",
+        ".....",
+        "..o..",
+        "...#.",
+        "....#",
+    ],
+    [                            # 6
+        ".....",
+        ".....",
+        "..o..",
+        "..#..",
+        "..#..",
+    ],
+    [                            # 7
+        ".....",
+        ".....",
+        "..o..",
+        ".#...",
+        ".....",
+    ],
+    [                            # 8
+        ".....",
+        ".....",
+        "..o..",
+        ".#...",
+        "#....",
+    ],
+    [                            # 9
+        ".....",
+        ".....",
+        "##o..",
+        ".....",
+        ".....",
+    ],
+    [                            # 10
+        ".....",
+        ".#...",
+        "..o..",
+        ".....",
+        ".....",
+    ],
+    [                            # 11
+        "#....",
+        ".#...",
+        "..o..",
+        ".....",
+        ".....",
+    ],
+]
 
 
 def hand_pixels(step):
-    # Trace the grid pixels from the centre to this clock position.
-    end_x, end_y = HAND_ENDS[step % 12]
-    dx = end_x - 2
-    dy = end_y - 2
-    count = max(abs(dx), abs(dy))
-    pixels = []
-    for part in range(1, count + 1):
-        x = 2 + round(dx * part / count)
-        y = 2 + round(dy * part / count)
-        pixels.append(y * 5 + x)
-    return pixels
+    # Pixel numbers (0-24) of the '#' in this hand's rows.
+    return [i for i, c in enumerate("".join(HANDS[step % 12])) if c == "#"]
 
 
 def show_clock(minute_step):
