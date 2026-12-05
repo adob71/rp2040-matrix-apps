@@ -15,21 +15,61 @@ COLORS = {
     "white": (220, 220, 220),
 }
 
-# One identicon per line: 5 rows ('#' = lit), then the color name
-ICONS = [
-    ("#.#.#", "..#..", "..#..", ".###.", "#...#", "cyan"),
-    (".###.", "#.#.#", ".....", ".#.#.", ".###.", "yellow"),
-    ("#...#", "##.##", "#####", "..#..", "##.##", "red"),
-    (".....", "##.##", ".....", "#####", "..#..", "mint"),
-    (".#.#.", ".#.#.", "#####", ".....", "##.##", "green"),
-    (".###.", "..#..", ".###.", "..#..", "##.##", "gold"),
-    ("..#..", ".###.", "..#..", "..#..", "..#..", "white"),
+# Each identicon: color name, then 5 rows where '#' = lit.
+# To add your own, copy a block and change the dots and the color.
+IDENTICONS = [
+    ("cyan", [
+        "#.#.#",
+        "..#..",
+        "..#..",
+        ".###.",
+        "#...#",
+    ]),
+    ("yellow", [
+        ".###.",
+        "#.#.#",
+        ".....",
+        ".#.#.",
+        ".###.",
+    ]),
+    ("red", [
+        "#...#",
+        "##.##",
+        "#####",
+        "..#..",
+        "##.##",
+    ]),
+    ("mint", [
+        ".....",
+        "##.##",
+        ".....",
+        "#####",
+        "..#..",
+    ]),
+    ("green", [
+        ".#.#.",
+        ".#.#.",
+        "#####",
+        ".....",
+        "##.##",
+    ]),
+    ("gold", [
+        ".###.",
+        "..#..",
+        ".###.",
+        "..#..",
+        "##.##",
+    ]),
+    ("white", [
+        "..#..",
+        ".###.",
+        "..#..",
+        "..#..",
+        "..#..",
+    ]),
 ]
 
-# The format the rest of the app uses: (color, rows)
-IDENTICONS = [(COLORS[icon[5]], list(icon[:5])) for icon in ICONS]
-
-frames = [ws2812.build_frame(rows, color) for color, rows in IDENTICONS]
+frames = [ws2812.build_frame(rows, COLORS[name]) for name, rows in IDENTICONS]
 
 index = 0                             # start with the first identicon
 ws2812.show(frames[index])
