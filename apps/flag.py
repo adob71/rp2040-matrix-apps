@@ -18,9 +18,9 @@ FLAG = [
 frames = [ws2812.BLANK,                       # 0 = blank
           ws2812.build_frame(FLAG, RED)]      # 1 = red flag
 
-ws2812.show(frames[0])                        # start blank
+index = 1                                     # start with the flag raised
+ws2812.show(frames[index])
 pad = touch.Touch(debug=DEBUG)                # learns untouched levels: keep fingers off
-index = 0
 
 while True:
     if pad.tapped():
