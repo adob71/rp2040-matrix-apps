@@ -3,13 +3,13 @@ import random
 import ws2812
 import text
 
-TEXT = "MATRIX"
+TEXT = "MATRIX"         # the word to show, one letter at a time
 
-BRIGHTNESS = 0.05
+BRIGHTNESS = 0.05       # 0.0 - 1.0, applied to the random colors
 
-DELAY_MS = 200
-GAP_MS = 40
-END_MS = 400
+DELAY_MS = 200          # time each letter is shown
+GAP_MS = 40             # dark pause between letters
+END_MS = 400            # extra pause after the whole word
 
 
 def hue_to_rgb(h):
