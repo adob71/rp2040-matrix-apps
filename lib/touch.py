@@ -6,10 +6,12 @@ TOUCH_PINS = (8, 9, 10, 11, 12, 13, 14)  # GPIO numbers of the holes you touch (
 FIRST_SM = 1            # state machine 0 belongs to the LEDs
 
 MAX_COUNT = 5000        # give up measuring after this many loops (about 80 us)
-CAL_SAMPLES = 50        # readings used to learn each pad's untouched level and noise
-MIN_RISE = 3            # smallest rise over the untouched level that counts as a touch
-NOISE_MULT = 3          # touch must also exceed this many times the pad's noise range
-RELEASE_FRAC = 0.5      # a touch ends when the rise falls below this fraction of the trigger
+CAL_SAMPLES = 50        # readings used to learn each pad's untouched level
+# Measured on the board: untouched pads read about 20 and move less than 1,
+# a hand nearby adds 1-4, and a finger pinch adds 14-35.
+TRIGGER = 8             # rise over the untouched level that starts a touch
+RELEASE = 4             # a touch ends when the rise falls below this
+HOLD_MAX_MS = 3000      # a pad "touched" longer than this is taken as the new untouched level
 CONFIRM = 2             # consecutive touched polls needed (filters noise)
 POLL_MS = 10            # suggested time between polls (apps use it for their sleep)
 AVG = 8                 # measurements averaged per reading
@@ -53,20 +55,19 @@ class Touch:
             s.active(1)
             self.sms.append(s)
 
-        # learn each pad's untouched level and noise (keep fingers off the pads)
+        # learn each pad's untouched level: the lowest reading, so a hand that
+        # is near a pad for part of this time does not raise it
         time.sleep_ms(500)
-        samples = [[] for _ in range(self.n)]
+        self.base = [MAX_COUNT] * self.n
         for _ in range(CAL_SAMPLES):
             for i in range(self.n):
-                samples[i].append(_read(self.sms[i]))
+                self.base[i] = min(self.base[i], _read(self.sms[i]))
             time.sleep_ms(10)
-        self.base = [sum(s) / len(s) for s in samples]
-        self.rise = [max(MIN_RISE, NOISE_MULT * (max(s) - min(s))) for s in samples]
         if debug:
             print("untouched levels:", [round(b, 1) for b in self.base])
-            print("touch triggers at:", [round(b + r, 1) for b, r in zip(self.base, self.rise)])
 
         self.state = [False] * self.n   # per pad: currently touched?
+        self.since = [0] * self.n       # per pad: when the touch started (ticks_ms)
         self.touched = []               # GPIO numbers touched right now
         self.hits = 0                   # consecutive polls with a touch
         self.armed = True               # True again once every finger is lifted
@@ -75,14 +76,20 @@ class Touch:
     def tapped(self):
         """Call once per loop. True exactly once for each new touch."""
         values = [_read(s) for s in self.sms]
+        now = time.ticks_ms()
 
         for i in range(self.n):
             dev = values[i] - self.base[i]
             if self.state[i]:
-                if dev < self.rise[i] * RELEASE_FRAC:
+                if dev < RELEASE:
                     self.state[i] = False
-            elif dev > self.rise[i]:
+                elif time.ticks_diff(now, self.since[i]) > HOLD_MAX_MS:
+                    self.base[i] = values[i]    # stuck: take this as untouched
+                    self.state[i] = False
+                    dev = 0
+            elif dev > TRIGGER:
                 self.state[i] = True
+                self.since[i] = now
             if not self.state[i]:   # follow drift: quickly down, slowly up
                 self.base[i] += dev * (0.2 if dev < 0 else 0.01)
 
