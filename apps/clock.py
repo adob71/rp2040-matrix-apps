@@ -99,20 +99,22 @@ HANDS = [
 ]
 
 
-def hand_pixels(step):
-    # Pixel numbers (0-24) of the '#' in this hand's rows.
-    hour, rows = HANDS[step % 12]
-    return [i for i, c in enumerate("".join(rows)) if c == "#"]
+# Worked out once at startup, so the loop only looks them up.
+hand_pixels = [[i for i, c in enumerate("".join(rows)) if c == "#"]   # pixel numbers (0-24)
+               for hour, rows in HANDS]
+hour_on = ws2812.pack(*RED)
+minute_on = ws2812.pack(*BLUE)
+center_on = ws2812.pack(*WHITE)
 
 
 def show_clock(minute_step):
     frame = [ws2812.OFF] * 25
     hour_step = (minute_step // HOUR_STEPS) % 12
-    for pixel in hand_pixels(hour_step):
-        frame[pixel] = ws2812.pack(*RED)
-    for pixel in hand_pixels(minute_step):
-        frame[pixel] = ws2812.pack(*BLUE)
-    frame[CENTER] = ws2812.pack(*WHITE)
+    for pixel in hand_pixels[hour_step]:
+        frame[pixel] = hour_on
+    for pixel in hand_pixels[minute_step % 12]:
+        frame[pixel] = minute_on
+    frame[CENTER] = center_on
     ws2812.show(frame)
 
 
