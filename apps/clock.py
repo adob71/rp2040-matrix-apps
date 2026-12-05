@@ -6,99 +6,100 @@ SIM_STEPS_PER_SECOND = 12        # one simulated hour passes each real second
 CHECK_MS = 10                    # check often enough for smooth steps
 RED = (255, 0, 0)
 BLUE = (0, 0, 255)
-# One hand per block: 5 rows ('#' = lit), from 12 o'clock round to 11.
-# 'o' marks the center, which is always lit white.
+# Each hand: hour, then 5 rows where '#' = lit.
+# The center is always lit white, so it is not drawn here.
 HANDS = [
-    [                            # 12
+    ("12", [
         "..#..",
         "..#..",
-        "..o..",
         ".....",
         ".....",
-    ],
-    [                            # 1
+        ".....",
+    ]),
+    ("1", [
         ".....",
         "...#.",
-        "..o..",
         ".....",
         ".....",
-    ],
-    [                            # 2
+        ".....",
+    ]),
+    ("2", [
         "....#",
         "...#.",
-        "..o..",
         ".....",
         ".....",
-    ],
-    [                            # 3
+        ".....",
+    ]),
+    ("3", [
         ".....",
         ".....",
-        "..o##",
+        "...##",
         ".....",
         ".....",
-    ],
-    [                            # 4
+    ]),
+    ("4", [
         ".....",
         ".....",
-        "..o..",
+        ".....",
         "...#.",
         ".....",
-    ],
-    [                            # 5
+    ]),
+    ("5", [
         ".....",
         ".....",
-        "..o..",
+        ".....",
         "...#.",
         "....#",
-    ],
-    [                            # 6
+    ]),
+    ("6", [
         ".....",
         ".....",
-        "..o..",
+        ".....",
         "..#..",
         "..#..",
-    ],
-    [                            # 7
+    ]),
+    ("7", [
         ".....",
         ".....",
-        "..o..",
+        ".....",
         ".#...",
         ".....",
-    ],
-    [                            # 8
+    ]),
+    ("8", [
         ".....",
         ".....",
-        "..o..",
+        ".....",
         ".#...",
         "#....",
-    ],
-    [                            # 9
+    ]),
+    ("9", [
         ".....",
         ".....",
-        "##o..",
+        "##...",
         ".....",
         ".....",
-    ],
-    [                            # 10
+    ]),
+    ("10", [
         ".....",
         ".#...",
-        "..o..",
         ".....",
         ".....",
-    ],
-    [                            # 11
+        ".....",
+    ]),
+    ("11", [
         "#....",
         ".#...",
-        "..o..",
         ".....",
         ".....",
-    ],
+        ".....",
+    ]),
 ]
 
 
 def hand_pixels(step):
     # Pixel numbers (0-24) of the '#' in this hand's rows.
-    return [i for i, c in enumerate("".join(HANDS[step % 12])) if c == "#"]
+    hour, rows = HANDS[step % 12]
+    return [i for i, c in enumerate("".join(rows)) if c == "#"]
 
 
 def show_clock(minute_step):
