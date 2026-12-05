@@ -9,13 +9,13 @@ BLINKS = 5           # blinker cycles to show before starting over
 ALIVE = ws2812.pack(0, 0, 255)
 
 # runs for 21 generations, then settles as a blinker in the middle
-START = (
-    "..#.."
-    ".#..#"
-    "#...#"
-    "##.##"
-    ".#..."
-)
+START = [
+    "..#..",
+    ".#..#",
+    "#...#",
+    "##.##",
+    ".#...",
+]
 
 # neighbours of every cell; edges wrap around (torus)
 NEIGHBORS = [
@@ -40,7 +40,7 @@ def show(board):
     return step(board)
 
 while True:
-    board = [1 if ch == "#" else 0 for ch in START]
+    board = [1 if ch == "#" else 0 for ch in "".join(START)]
     while step(step(board)) != board:   # until it starts flipping
         board = show(board)
     for _ in range(BLINKS * 2):         # vertical + horizontal = one blink

@@ -8,13 +8,13 @@ MAX_LEVEL = 0.08        # brightness at the peak of a beat, keep low
 CYCLE_MS = 1100         # length of one heartbeat cycle
 STEP_MS = 20            # time between brightness updates
 
-HEART = (
+HEART = [
     ".#.#.",
     "#####",
     "#####",
     ".###.",
     "..#..",
-)
+]
 
 def beat(t):
     # t = position in the cycle, 0.0 - 1.0: a strong "lub" then a softer "dub"

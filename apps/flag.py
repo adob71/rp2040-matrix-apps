@@ -4,11 +4,13 @@ import touch
 
 RED = (255, 0, 0)   # (R, G, B)
 
-FLAG = (".#...",
-        ".##..",
-        ".###.",
-        ".##..",
-        ".#...")
+FLAG = [
+    ".#...",
+    ".##..",
+    ".###.",
+    ".##..",
+    ".#...",
+]
 
 frames = [ws2812.BLANK,                       # 0 = blank
           ws2812.build_frame(FLAG, RED)]      # 1 = red flag
