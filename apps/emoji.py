@@ -8,17 +8,29 @@ GREEN = (0, 255, 0)            # (R, G, B)
 YELLOW = (255, 255, 0)
 RED = (255, 0, 0)
 
-EYES = (".....",
-        ".#.#.",
-        ".....")
-
+# Each face: (color, 5 rows where '#' = lit)
 FACES = [
-    (GREEN,  EYES + ("#...#",    # smile
-                     ".###.")),
-    (YELLOW, EYES + ("#####",    # neutral
-                     ".....")),
-    (RED,    EYES + (".###.",    # frown
-                     "#...#")),
+    (GREEN, [                  # smile
+        ".....",
+        ".#.#.",
+        ".....",
+        "#...#",
+        ".###.",
+    ]),
+    (YELLOW, [                 # neutral
+        ".....",
+        ".#.#.",
+        ".....",
+        "#####",
+        ".....",
+    ]),
+    (RED, [                    # frown
+        ".....",
+        ".#.#.",
+        ".....",
+        ".###.",
+        "#...#",
+    ]),
 ]
 
 frames = [ws2812.build_frame(rows, color) for color, rows in FACES]
