@@ -41,6 +41,37 @@ every pass.
    `struct`, `micropython`) or `main`, `launcher`, `boot`. The launcher imports apps by name, so a
    clash loads the wrong module.
 
+## Bitmaps
+
+Every 5×5 picture in an app is written the same way, so people can see its shape in the code and
+copy it to make their own. Use only `#` (lit) and `.` (off), one row per line:
+
+```python
+HEART = [
+    ".#.#.",
+    "#####",
+    "#####",
+    ".###.",
+    "..#..",
+]
+```
+
+A list of pictures gives each one a name first: the color name when the pictures have different
+colors (with a `COLORS` table, as in `apps/identicon.py`), otherwise a short label such as a dice
+number or an hour:
+
+```python
+FACES = [
+    ("green", [                # smile
+        ".....",
+        ".#.#.",
+        ".....",
+        "#...#",
+        ".###.",
+    ]),
+]
+```
+
 ## `ws2812` library
 
 | Call | What it does |
@@ -104,12 +135,25 @@ import ws2812
 COLOR = (0, 255, 0)      # (R, G, B)
 DELAY_MS = 200           # time per frame
 
+# Each frame: its name, then 5 rows where '#' = lit.
 FRAMES = [
-    ("#....", ".#...", "..#..", "...#.", "....#"),
-    ("....#", "...#.", "..#..", ".#...", "#...."),
+    ("down", [
+        "#....",
+        ".#...",
+        "..#..",
+        "...#.",
+        "....#",
+    ]),
+    ("up", [
+        "....#",
+        "...#.",
+        "..#..",
+        ".#...",
+        "#....",
+    ]),
 ]
 
-frames = [ws2812.build_frame(rows, COLOR) for rows in FRAMES]
+frames = [ws2812.build_frame(rows, COLOR) for name, rows in FRAMES]
 
 while True:
     for frame in frames:
@@ -126,12 +170,25 @@ import touch
 
 COLOR = (255, 255, 0)
 
+# Each frame: its name, then 5 rows where '#' = lit.
 FRAMES = [
-    ("..#..", ".###.", "#####", ".###.", "..#.."),
-    ("#...#", ".#.#.", "..#..", ".#.#.", "#...#"),
+    ("diamond", [
+        "..#..",
+        ".###.",
+        "#####",
+        ".###.",
+        "..#..",
+    ]),
+    ("cross", [
+        "#...#",
+        ".#.#.",
+        "..#..",
+        ".#.#.",
+        "#...#",
+    ]),
 ]
 
-frames = [ws2812.build_frame(rows, COLOR) for rows in FRAMES]
+frames = [ws2812.build_frame(rows, COLOR) for name, rows in FRAMES]
 
 index = 0
 ws2812.show(frames[index])           # show something before the touch calibration
@@ -173,7 +230,13 @@ import touch
 COLOR = (0, 200, 255)
 STEP_MS = 150                        # time between frames while running
 
-IDLE = (".....", ".....", "..#..", ".....", ".....")   # frame shown while stopped
+IDLE = [                             # frame shown while stopped
+    ".....",
+    ".....",
+    "..#..",
+    ".....",
+    ".....",
+]
 
 ws2812.show(ws2812.build_frame(IDLE, COLOR))   # show something before the touch calibration
 pad = touch.Touch()
