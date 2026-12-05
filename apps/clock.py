@@ -4,8 +4,10 @@ import ws2812
 HOUR_STEPS = 12                  # one full turn of the hour hand
 SIM_STEPS_PER_SECOND = 12        # one simulated hour passes each real second
 CHECK_MS = 10                    # check often enough for smooth steps
-RED = (255, 0, 0)
-BLUE = (0, 0, 255)
+RED = (255, 0, 0)                # (R, G, B) hour hand
+BLUE = (0, 0, 255)               # minute hand
+WHITE = (255, 255, 255)          # center
+CENTER = 12                      # pixel number of the center: row 2 * 5 + column 2
 
 # Each hand: hour, then 5 rows where '#' = lit.
 # The center is always lit white, so it is not drawn here.
@@ -110,7 +112,7 @@ def show_clock(minute_step):
         frame[pixel] = ws2812.pack(*RED)
     for pixel in hand_pixels(minute_step):
         frame[pixel] = ws2812.pack(*BLUE)
-    frame[12] = ws2812.pack(255, 255, 255)
+    frame[CENTER] = ws2812.pack(*WHITE)
     ws2812.show(frame)
 
 
