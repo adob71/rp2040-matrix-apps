@@ -4,27 +4,30 @@ import touch
 
 DEBUG = False                  # True prints touch values and the face number over USB serial
 
-GREEN = (0, 255, 0)            # (R, G, B)
-YELLOW = (255, 255, 0)
-RED = (255, 0, 0)
+# Colors by name. Add your own: "name": (R, G, B)
+COLORS = {
+    "green": (0, 255, 0),
+    "yellow": (255, 255, 0),
+    "red": (255, 0, 0),
+}
 
-# Each face: (color, 5 rows where '#' = lit)
+# Each face: color name, then 5 rows where '#' = lit.
 FACES = [
-    (GREEN, [                  # smile
+    ("green", [                # smile
         ".....",
         ".#.#.",
         ".....",
         "#...#",
         ".###.",
     ]),
-    (YELLOW, [                 # neutral
+    ("yellow", [               # neutral
         ".....",
         ".#.#.",
         ".....",
         "#####",
         ".....",
     ]),
-    (RED, [                    # frown
+    ("red", [                  # frown
         ".....",
         ".#.#.",
         ".....",
@@ -33,7 +36,7 @@ FACES = [
     ]),
 ]
 
-frames = [ws2812.build_frame(rows, color) for color, rows in FACES]
+frames = [ws2812.build_frame(rows, COLORS[name]) for name, rows in FACES]
 
 index = 0                             # start with the smile
 ws2812.show(frames[index])
