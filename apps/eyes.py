@@ -1,7 +1,7 @@
 import time
 import ws2812
 
-Y = (8, 8, 0)   # (R, G, B) yellow, used as-is (level=1.0 means no extra scaling)
+YELLOW = (8, 8, 0)   # (R, G, B) dim yellow, used as-is (level=1.0 means no extra scaling)
 
 # Each face: its name, then 5 rows where '#' = lit.
 FACES = [
@@ -21,7 +21,7 @@ FACES = [
     ]),
 ]
 
-frames = {name: ws2812.build_frame(rows, Y, level=1.0) for name, rows in FACES}
+frames = {name: ws2812.build_frame(rows, YELLOW, level=1.0) for name, rows in FACES}
 
 # (frame name, how long to hold it in ms)
 SEQUENCE = [
