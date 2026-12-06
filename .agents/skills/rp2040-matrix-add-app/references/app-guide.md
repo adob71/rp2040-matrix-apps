@@ -263,7 +263,7 @@ The `APPS` table at the top of `tools/make_preview.py` has one line per app:
 
 ```python
 "emoji":   dict(ms=3000, taps=[1000, 2000]),
-"life":    dict(ms=8000, seed=3),
+"rain":    dict(ms=6000, seed=1),
 "traffic": dict(ms=7000),
 ```
 
