@@ -8,7 +8,7 @@ BLINK_LEVEL = 0.08         # brightness of the blinking LED, so it stands out
 DONE_COLOR = (0, 255, 0)   # green tick when the time is up
 MINUTE_MS = 60_000         # one LED goes out per minute: 25 LEDs = 25 minutes
 BLINK_MS = 1000            # the next LED to go out blinks once per second
-FLASHES = 5                # times the tick flashes when the time is up; the last one stays on
+FLASHES = 3                # times the tick flashes when the time is up, the last one stays on: 3 like the touches to restart
 FLASH_MS = 300             # time the tick is on, then off, in each flash
 # Touches      Restarted?
 # 1            no
