@@ -29,7 +29,7 @@ sys.path.insert(0, str(ROOT / "lib"))
 #   glow  False draws plain round LEDs without the soft glow; the glow looks nicer but
 #         makes GIFs with many frames 10-20x bigger, so it is off for those apps
 APPS = {
-    "avatar": dict(ms=7000, taps=[1000, 2000, 3000, 4000, 5000, 6000]),
+    "avatar": dict(ms=3000, taps=[1000, 2000]),
     "clock":  dict(ms=12000),
     "dice":   dict(ms=4000, taps=[800, 2800]),
     "emoji":  dict(ms=3000, taps=[1000, 2000]),
