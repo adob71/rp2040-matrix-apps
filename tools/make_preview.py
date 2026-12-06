@@ -10,7 +10,7 @@ Usage:
     .venv/bin/python tools/make_preview.py all          # every app in APPS below
 """
 import random
-import runpy
+import re
 import sys
 import types
 from pathlib import Path
@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "lib"))
 #   ms    how many milliseconds of app time to record (one loop of the animation)
 #   taps  times (ms) at which a touch pad is "tapped", for apps that use touch
 #   seed  random seed, for apps with random behavior (change it to get another run)
+#   set   app settings to replace while recording, e.g. shorter minutes for a slow app
 #   glow  False draws plain round LEDs without the soft glow; the glow looks nicer but
 #         makes GIFs with many frames 10-20x bigger, so it is off for those apps
 APPS = {
@@ -37,6 +38,7 @@ APPS = {
     "identicon": dict(ms=7000, taps=[1000, 2000, 3000, 4000, 5000, 6000]),
     "life":   dict(ms=10850),
     "name":   dict(ms=1840),
+    "pomodoro": dict(ms=28000, set=dict(MINUTE_MS=1000), glow=False),
     "rain": dict(ms=6000, seed=1),
 }
 
@@ -128,8 +130,14 @@ def record(name, cfg):
     saved = {n: sys.modules.get(n) for n in names}
     sys.modules.update(make_modules(rec))
     random.seed(cfg.get("seed", 1))
+    source = path.read_text()
+    for setting, value in cfg.get("set", {}).items():
+        source, found = re.subn(r"^%s = .*$" % setting, "%s = %r" % (setting, value),
+                                source, count=1, flags=re.M)
+        if not found:
+            sys.exit("%s has no setting %s" % (path.name, setting))
     try:
-        runpy.run_path(str(path), run_name="__main__")
+        exec(compile(source, str(path), "exec"), {"__name__": "__main__"})
     except Finished:
         pass
     finally:                        # put the real modules back
