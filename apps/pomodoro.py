@@ -10,6 +10,12 @@ MINUTE_MS = 60_000         # one LED goes out per minute: 25 LEDs = 25 minutes
 BLINK_MS = 1000            # the next LED to go out blinks once per second
 FLASHES = 3                # times the tick flashes when the time is up
 FLASH_MS = 300             # time the tick is on, then off, in each flash
+# Touches      Restarted?
+# 1            no
+# 2            no
+# 3 within 1 s yes
+RESTART_TAPS = 3           # touches needed to start again, so one by accident does nothing
+RESTART_WINDOW_MS = 3000   # ... all within this time
 
 TOTAL_MS = 25 * MINUTE_MS
 FLASH_END_MS = TOTAL_MS + FLASHES * 2 * FLASH_MS
@@ -39,12 +45,21 @@ start = time.ticks_ms()                    # starts right away
 ws2812.show(countdown_frame(0))
 pad = touch.Touch()                        # about a second: keep fingers off the pads
 finished = False
+taps = 0                                   # touches counted towards a restart
+first_tap = start
 
 while True:
     now = time.ticks_ms()
-    if pad.tapped():                       # touch starts a new 25 minutes
-        start = now
-        finished = False
+    if pad.tapped():
+        if time.ticks_diff(now, first_tap) > RESTART_WINDOW_MS:
+            taps = 0                       # too slow: count from this touch again
+        if taps == 0:
+            first_tap = now
+        taps += 1
+        if taps == RESTART_TAPS:           # start a new 25 minutes
+            start = now
+            finished = False
+            taps = 0
 
     if not finished:
         elapsed = time.ticks_diff(now, start)
@@ -54,7 +69,7 @@ while True:
             flash_on = (elapsed - TOTAL_MS) // FLASH_MS % 2 == 0
             ws2812.show(tick if flash_on else ws2812.BLANK)
         else:
-            ws2812.show(tick)              # stays on the tick until the next touch
+            ws2812.show(tick)              # stays on the tick until a restart
             finished = True
 
     time.sleep_ms(touch.POLL_MS)
