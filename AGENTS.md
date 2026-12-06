@@ -26,6 +26,6 @@ Use the skills in `.agents/skills/` for these tasks instead of improvising:
 - Apps import only `time`, `ws2812`, `touch`, `text`, `random` and `math`, and sleep on every pass of their main loop. They never read the BOOT button or use `machine` or `rp2`.
 - The `APPS` lists in `launcher.py` and `tools/make_preview.py` and the table in `README.md` stay in alphabetical order.
 - Ask before running `./deploy.sh --firmware` or deleting files on the board. Never leave `mpremote repl` open.
-- Do not commit unless asked. Use Conventional Commits with one short, specific line, such as `feat(skills): add rp2040-matrix-deploy skill`.
+- Do not commit unless asked. Use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) in American English, with one short, specific line, such as `feat(skills): add rp2040-matrix-deploy skill`.
 - After changing the font or a font-dependent tool, regenerate `lib/font.py` and the affected previews.
 - The README is for users and is written in American English ("colors"). Keep it short.
