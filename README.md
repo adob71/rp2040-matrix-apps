@@ -45,6 +45,7 @@ Press BOOT to step through the apps in this order.
 | name | Spells a name | <img src="preview/name.gif" width="100"> | [▶️](demo/name.gif) |
 | pomodoro | 25-minute focus timer | <img src="preview/pomodoro.gif" width="100"> | |
 | rain | Green Matrix-style rain | <img src="preview/rain.gif" width="100"> | [▶️](demo/rain.gif) |
+| symbol | Touch to show or hide a symbol | <img src="preview/symbol.gif" width="100"> | |
 
 ## Developers
 
