@@ -40,6 +40,8 @@ every pass.
    `ws2812`, `text`, `font`), a MicroPython module (`machine`, `rp2`, `sys`, `os`, `gc`, `array`,
    `struct`, `micropython`) or `main`, `launcher`, `boot`. The launcher imports apps by name, so a
    clash loads the wrong module.
+9. Build frames and colors once, before the main loop, and only look them up inside it. Build a frame
+   in the loop only when it changes every time, as the brightness does in `apps/heart.py`.
 
 ## Bitmaps
 
