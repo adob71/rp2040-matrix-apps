@@ -44,7 +44,7 @@ Press BOOT to step through the apps in this order.
 | identicon | Touch to cycle through identicons | <img src="preview/identicon.gif" width="100"> | |
 | life | Game of Life from a fixed start | <img src="preview/life.gif" width="100"> | |
 | name | Spells a custom name in white | <img src="preview/name.gif" width="100"> | [▶️](demo/name.gif) |
-| pomodoro | A 25-minute focus timer, one LED per minute, touch to restart | <img src="preview/pomodoro.gif" width="100"> | |
+| pomodoro | A 25-minute focus timer | <img src="preview/pomodoro.gif" width="100"> | |
 | rain | Falling green digital rain, Matrix-style | <img src="preview/rain.gif" width="100"> | [▶️](demo/rain.gif) |
 
 ## Developers

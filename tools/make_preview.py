@@ -38,7 +38,7 @@ APPS = {
     "identicon": dict(ms=7000, taps=[1000, 2000, 3000, 4000, 5000, 6000]),
     "life":   dict(ms=10850),
     "name":   dict(ms=1840),
-    "pomodoro": dict(ms=28000, set=dict(MINUTE_MS=1000), glow=False),
+    "pomodoro": dict(ms=28000, set=dict(MINUTE_MS=1000, COLOR=(235, 60, 20)), glow=False),
     "rain": dict(ms=6000, seed=1),
 }
 
