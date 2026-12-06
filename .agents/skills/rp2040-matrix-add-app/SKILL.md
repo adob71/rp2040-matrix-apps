@@ -51,7 +51,7 @@ you see on the board: singular when one thing is shown at a time (`heart`), plur
 ## 3. Write the app
 
 Read `references/app-guide.md`, then the existing app closest to the request: `apps/eyes.py` or
-`apps/heart.py` for fixed frames, `apps/emoji.py` or `apps/identicon.py` for touch, `apps/dice.py`
+`apps/heart.py` for fixed frames, `apps/emoji.py` or `apps/avatar.py` for touch, `apps/dice.py`
 for touch with timing, `apps/rain.py` or `apps/clock.py` for computed frames and `apps/name.py` for
 text. Write `apps/<app-name>.py` in the same style, with settings in capitals at the top, short
 comments and no leftover debug output. The app must show something immediately and its main loop

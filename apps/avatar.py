@@ -2,7 +2,7 @@ import time
 import ws2812
 import touch
 
-DEBUG = False                  # True prints touch values and the identicon number over USB serial
+DEBUG = False                  # True prints touch values and the avatar number over USB serial
 
 # Colors by name. Add your own: "name": (R, G, B)
 COLORS = {
@@ -15,9 +15,9 @@ COLORS = {
     "white": (220, 220, 220),
 }
 
-# Each identicon: color name, then 5 rows where '#' = lit.
+# Each avatar: color name, then 5 rows where '#' = lit.
 # To add your own, copy a block and change the dots and the color.
-IDENTICONS = [
+AVATARS = [
     ("cyan", [
         "#.#.#",
         "..#..",
@@ -69,9 +69,9 @@ IDENTICONS = [
     ]),
 ]
 
-frames = [ws2812.build_frame(rows, COLORS[name]) for name, rows in IDENTICONS]
+frames = [ws2812.build_frame(rows, COLORS[name]) for name, rows in AVATARS]
 
-index = 0                             # start with the first identicon
+index = 0                             # start with the first avatar
 ws2812.show(frames[index])
 pad = touch.Touch(debug=DEBUG)        # learns untouched levels: keep fingers off
 
@@ -80,6 +80,6 @@ while True:
         index = (index + 1) % len(frames)
         ws2812.show(frames[index])
         if DEBUG:
-            print("identicon", index)
+            print("avatar", index)
 
     time.sleep_ms(touch.POLL_MS)

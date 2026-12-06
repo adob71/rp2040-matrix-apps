@@ -59,7 +59,7 @@ HEART = [
 ```
 
 A list of pictures gives each one a name first: the color name when the pictures have different
-colors (with a `COLORS` table, as in `apps/identicon.py`), otherwise a short label such as a dice
+colors (with a `COLORS` table, as in `apps/avatar.py`), otherwise a short label such as a dice
 number or an hour:
 
 ```python
