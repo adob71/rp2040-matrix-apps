@@ -46,12 +46,12 @@ place and redo step 5. Redo step 6 only if the app's description changed.
 
 Pick one short lowercase name, such as `traffic`, that follows rule 8 of the app guide. Name what
 you see on the board: singular when one thing is shown at a time (`heart`), plural when several are
-(`eyes`). Run `ls apps/` first. Tell the user which name you chose.
+(`stars`). Run `ls apps/` first. Tell the user which name you chose.
 
 ## 3. Write the app
 
-Read `references/app-guide.md`, then the existing app closest to the request: `apps/eyes.py` or
-`apps/heart.py` for fixed frames, `apps/emoji.py` or `apps/avatar.py` for touch, `apps/dice.py`
+Read `references/app-guide.md`, then the existing app closest to the request: `apps/heart.py`
+for fixed frames, `apps/emoji.py` or `apps/avatar.py` for touch, `apps/dice.py`
 for touch with timing, `apps/rain.py` or `apps/clock.py` for computed frames and `apps/name.py` for
 text. Write `apps/<app-name>.py` in the same style, with settings in capitals at the top, short
 comments and no leftover debug output. The app must show something immediately and its main loop

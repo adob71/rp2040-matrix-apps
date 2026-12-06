@@ -39,7 +39,6 @@ Press BOOT to step through the apps in this order.
 | clock | Analog clock | <img src="preview/clock.gif" width="100"> | [▶️](demo/clock.gif) |
 | dice | Touch to roll a die | <img src="preview/dice.gif" width="100"> | |
 | emoji | Touch to change the emoji | <img src="preview/emoji.gif" width="100"> | |
-| eyes | Raising eyebrows | <img src="preview/eyes.gif" width="100"> | |
 | flag | Touch to wave a flag | <img src="preview/flag.gif" width="100"> | |
 | heart | Beating heart | <img src="preview/heart.gif" width="100"> | [▶️](demo/heart.gif) |
 | name | Spells a name | <img src="preview/name.gif" width="100"> | [▶️](demo/name.gif) |
