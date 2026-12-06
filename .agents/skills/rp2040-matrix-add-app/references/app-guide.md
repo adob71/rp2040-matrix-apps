@@ -91,7 +91,7 @@ about 0.12. Two things follow:
   colors such as `(255, 0, 0)` look right.
 - A dim color with small numbers, such as `(10, 10, 10)`, goes completely dark at the default
   level, because every channel is multiplied by 0.05 and rounded down. Any channel below 20 is lost
-  that way. Pass `level=1.0` for such colors, as `apps/eyes.py` does.
+  that way. Pass `level=1.0` for such colors.
 
 To light single pixels, start from a dark frame:
 
