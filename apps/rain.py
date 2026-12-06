@@ -21,6 +21,7 @@ def new_drop():
             random.uniform(*SPEED),
             random.randint(*TAIL_LEN)]
 
+head_on = pack(HEAD, 1.0)   # the head never fades, so work it out once
 drops = [new_drop() for _ in range(COLS)]
 
 while True:
@@ -32,7 +33,7 @@ while True:
             r = head_row - t
             if 0 <= r < ROWS:
                 if t == 0:
-                    frame[r * COLS + c] = pack(HEAD, 1.0)
+                    frame[r * COLS + c] = head_on
                 else:
                     # fade along the tail, with a little random flicker
                     level = (1 - t / (tail + 1)) * random.uniform(0.6, 1.0)
