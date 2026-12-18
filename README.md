@@ -56,13 +56,13 @@ Tested on macOS with these CLI coding agents:
 - GitHub Copilot
 - OpenAI Codex
 
-You also need a Mac, an RP2040-Matrix board and a USB Type-C data cable, or a data adapter.
+You also need a Mac, an RP2040-Matrix board and a USB Type-C data cable or adapter.
 
 ```bash
 git clone https://github.com/adob71/rp2040-matrix-apps.git && cd rp2040-matrix-apps
 ```
 
-Open your agent in the folder and ask for what you want. It picks the matching skill:
+Open your agent in the repo and ask for what you want. It picks the matching skill:
 
 | Prompt | Skill |
 |---|---|
