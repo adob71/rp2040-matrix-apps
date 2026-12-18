@@ -41,10 +41,10 @@ Press BOOT to step through the apps in this order.
 | emoji | Touch to change the emoji | <img src="preview/emoji.gif" width="100"> | |
 | flag | Touch to wave a flag | <img src="preview/flag.gif" width="100"> | |
 | heart | Beating heart | <img src="preview/heart.gif" width="100"> | [▶️](demo/heart.gif) |
-| name | Spells a name | <img src="preview/name.gif" width="100"> | [▶️](demo/name.gif) |
+| name | Name tag | <img src="preview/name.gif" width="100"> | [▶️](demo/name.gif) |
 | pomodoro | 25-minute focus timer | <img src="preview/pomodoro.gif" width="100"> | |
-| rain | Green Matrix-style rain | <img src="preview/rain.gif" width="100"> | [▶️](demo/rain.gif) |
-| symbol | Touch to show or hide a symbol | <img src="preview/symbol.gif" width="100"> | |
+| rain | Matrix rain | <img src="preview/rain.gif" width="100"> | [▶️](demo/rain.gif) |
+| symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="100"> | |
 
 ## Developers
 
