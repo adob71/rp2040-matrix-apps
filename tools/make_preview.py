@@ -12,6 +12,7 @@ Usage:
 import random
 import re
 import sys
+import time
 import types
 from pathlib import Path
 
@@ -26,11 +27,12 @@ sys.path.insert(0, str(ROOT / "lib"))
 #   taps  times (ms) at which a touch pad is "tapped", for apps that use touch
 #   seed  random seed, for apps with random behavior (change it to get another run)
 #   set   app settings to replace while recording, e.g. shorter minutes for a slow app
+#   speed how many times faster than real time the board's clock (time.localtime) runs
 #   glow  False draws plain round LEDs without the soft glow; the glow looks nicer but
 #         makes GIFs with many frames 10-20x bigger, so it is off for those apps
 APPS = {
     "avatar": dict(ms=3000, taps=[1000, 2000]),
-    "clock":  dict(ms=12000),
+    "clock":  dict(ms=12000, speed=3600, set=dict(CHECK_MS=10)),
     "dice":   dict(ms=4000, taps=[800, 2800]),
     "emoji":  dict(ms=3000, taps=[1000, 2000]),
     "flag":   dict(ms=2000, taps=[1000]),
@@ -56,8 +58,9 @@ class Finished(BaseException):
 
 
 class Recorder:
-    def __init__(self, ms, taps):
+    def __init__(self, ms, taps, speed=1):
         self.now = 0
+        self.speed = speed          # the board's clock runs this many times faster
         self.end = ms
         self.taps = sorted(taps)
         self.events = []            # (time in ms, frame)
@@ -81,6 +84,8 @@ def make_modules(rec):
     t.ticks_ms = lambda: int(rec.now)
     t.ticks_diff = lambda a, b: a - b
     t.ticks_add = lambda a, b: a + b
+    # The board's clock starts at 00:00 on power-up, like the real board
+    t.localtime = lambda: tuple(time.gmtime(int(rec.now * rec.speed / 1000)))
 
     w = types.ModuleType("ws2812")
     w.BRIGHTNESS = BASE_LEVEL
@@ -124,7 +129,7 @@ def record(name, cfg):
     path = ROOT / "apps" / (name + ".py")
     if not path.exists():
         sys.exit("No such app file: %s" % path)
-    rec = Recorder(cfg["ms"], cfg.get("taps", []))
+    rec = Recorder(cfg["ms"], cfg.get("taps", []), cfg.get("speed", 1))
     names = ("time", "ws2812", "touch")
     saved = {n: sys.modules.get(n) for n in names}
     sys.modules.update(make_modules(rec))

@@ -1,9 +1,11 @@
 import time
 import ws2812
 
-HOUR_STEPS = 12                  # one full turn of the hour hand
-SIM_STEPS_PER_SECOND = 12        # one simulated hour passes each real second
-CHECK_MS = 10                    # check often enough for smooth steps
+# Shows the board's own clock, which starts at 00:00 when the board is powered on.
+# Power it on at 12:00 (noon or midnight) and it shows the real time. It keeps
+# running when you switch apps; RESET or unplugging starts it at 00:00 again.
+
+CHECK_MS = 1000                  # how often to read the board's clock
 RED = (255, 0, 0)                # (R, G, B) hour hand
 BLUE = (0, 0, 255)               # minute hand
 WHITE = (255, 255, 255)          # center
@@ -107,30 +109,20 @@ minute_on = ws2812.pack(*BLUE)
 center_on = ws2812.pack(*WHITE)
 
 
-def show_clock(minute_step):
+def show_clock(hour, minute):
     frame = [ws2812.OFF] * 25
-    hour_step = (minute_step // HOUR_STEPS) % 12
-    for pixel in hand_pixels[hour_step]:
+    for pixel in hand_pixels[hour % 12]:          # the hour hand moves every hour
         frame[pixel] = hour_on
-    for pixel in hand_pixels[minute_step % 12]:
+    for pixel in hand_pixels[minute // 5]:        # the minute hand moves every 5 minutes
         frame[pixel] = minute_on
     frame[CENTER] = center_on
     ws2812.show(frame)
 
 
-minute_step = 0
-last_check = time.ticks_ms()
-step_phase = 0
-show_clock(minute_step)
-
+shown = None
 while True:
-    now = time.ticks_ms()
-    elapsed = time.ticks_diff(now, last_check)
-    last_check = now
-    step_phase += elapsed * SIM_STEPS_PER_SECOND
-    steps = step_phase // 1000
-    step_phase %= 1000
-    if steps:
-        minute_step = (minute_step + steps) % (HOUR_STEPS * HOUR_STEPS)
-        show_clock(minute_step)
+    hour, minute = time.localtime()[3:5]
+    if (hour % 12, minute // 5) != shown:         # draw only when a hand moves
+        shown = (hour % 12, minute // 5)
+        show_clock(hour, minute)
     time.sleep_ms(CHECK_MS)

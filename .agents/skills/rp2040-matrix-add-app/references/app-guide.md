@@ -123,8 +123,12 @@ For apps that show letters or digits, one character at a time.
 
 ## `time` calls
 
-Use only `sleep_ms`, `sleep`, `ticks_ms`, `ticks_diff` and `ticks_add`. The preview tool supports no
-others, and anything else raises an `AttributeError` there.
+Use only `sleep_ms`, `sleep`, `ticks_ms`, `ticks_diff`, `ticks_add` and `localtime`. The preview tool
+supports no others, and anything else raises an `AttributeError` there.
+
+`time.localtime()` reads the board's clock. It starts at 00:00 when the board is powered on, keeps
+running when BOOT switches apps and starts again at 00:00 after RESET. `apps/clock.py` uses it. In
+`tools/make_preview.py`, `speed` makes this clock run faster for the preview.
 
 ## Patterns to start from
 
