@@ -78,4 +78,4 @@ MIT. See [LICENSE](LICENSE).
 
 Waveshare and Raspberry Pi are trademarks of their respective owners. This is an independent project, not affiliated with or endorsed by either company.
 
-The [RP2040 datasheet](docs/rp2040-datasheet.pdf) is © Raspberry Pi Ltd, licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) and included unmodified. The [RP2040-Matrix schematic](docs/rp2040-matrix-schematic.pdf) is published by Waveshare.
+The [RP2040 Datasheet](docs/rp2040-datasheet.pdf) and [Hardware design with RP2040](docs/hardware-design-with-rp2040.pdf) are © Raspberry Pi Ltd, licensed under [CC BY-ND 4.0](https://creativecommons.org/licenses/by-nd/4.0/) and included unmodified. The [RP2040-Matrix schematic](docs/rp2040-matrix-schematic.pdf) is published by Waveshare.
