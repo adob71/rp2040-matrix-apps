@@ -11,29 +11,29 @@ COLORS = {
     "red": (255, 40, 0),
 }
 
-# Each avatar: color name, then 5 rows where '#' = lit.
+# Each avatar: color name, then 5 rows where 'X' = lit.
 # To add your own, copy a block and change the dots and the color.
 AVATARS = [
     ("cyan", [
-        "#.#.#",
-        "..#..",
-        "..#..",
-        ".###.",
-        "#...#",
+        "X.X.X",
+        "..X..",
+        "..X..",
+        ".XXX.",
+        "X...X",
     ]),
     ("yellow", [
-        ".###.",
-        "#.#.#",
+        ".XXX.",
+        "X.X.X",
         ".....",
-        ".#.#.",
-        ".###.",
+        ".X.X.",
+        ".XXX.",
     ]),
     ("red", [
-        "#...#",
-        "##.##",
-        "#####",
-        "..#..",
-        "##.##",
+        "X...X",
+        "XX.XX",
+        "XXXXX",
+        "..X..",
+        "XX.XX",
     ]),
 ]
 

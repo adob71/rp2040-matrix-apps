@@ -5,50 +5,50 @@ import touch
 SYMBOL = "cross"             # the symbol to show: "crescent", "cross", "diya", "star", "sun" or "wheel"
 COLOR = (160, 160, 160)      # (R, G, B) soft white
 
-# Each symbol: its name, then 5 rows where '#' = lit.
+# Each symbol: its name, then 5 rows where 'X' = lit.
 # Draw your own in the same way and set SYMBOL to its name.
 SYMBOLS = [
     ("crescent", [
-        "..##.",
-        ".##..",
-        "##...",
-        ".##..",
-        "..##.",
+        "..XX.",
+        ".XX..",
+        "XX...",
+        ".XX..",
+        "..XX.",
     ]),
     ("cross", [
-        "..#..",
-        ".###.",
-        "..#..",
-        "..#..",
-        "..#..",
+        "..X..",
+        ".XXX.",
+        "..X..",
+        "..X..",
+        "..X..",
     ]),
     ("diya", [
-        "..#..",
-        "..#..",
-        "#...#",
-        "#####",
-        ".###.",
+        "..X..",
+        "..X..",
+        "X...X",
+        "XXXXX",
+        ".XXX.",
     ]),
     ("star", [
-        "..#..",
-        "#####",
-        ".#.#.",
-        "#####",
-        "..#..",
+        "..X..",
+        "XXXXX",
+        ".X.X.",
+        "XXXXX",
+        "..X..",
     ]),
     ("sun", [
-        "#.#.#",
-        ".###.",
-        "#####",
-        ".###.",
-        "#.#.#",
+        "X.X.X",
+        ".XXX.",
+        "XXXXX",
+        ".XXX.",
+        "X.X.X",
     ]),
     ("wheel", [
-        ".###.",
-        "#.#.#",
-        "#####",
-        "#.#.#",
-        ".###.",
+        ".XXX.",
+        "X.X.X",
+        "XXXXX",
+        "X.X.X",
+        ".XXX.",
     ]),
 ]
 

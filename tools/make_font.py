@@ -27,7 +27,7 @@ for c in CHARS:
     img = Image.new("1", (5, 5))
     # Baseline at row 5, x=1 -> a 3-wide glyph lands in columns 1..3.
     ImageDraw.Draw(img).text((1, 5), c, font=font, fill=1, anchor="ls")
-    rows = tuple("".join("#" if img.getpixel((x, y)) else "." for x in range(5)) for y in range(5))
+    rows = tuple("".join("X" if img.getpixel((x, y)) else "." for x in range(5)) for y in range(5))
     lines.append(f"    {c!r}: {rows!r},")
 
 OUTPUT.write_text(

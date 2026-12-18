@@ -36,13 +36,13 @@ def pack(r, g, b, level=None):
     return (r << 24) | (g << 16) | (b << 8)   # RGB byte order for these LEDs
 
 def build_frame(rows, color, level=None):
-    """Turn 5 strings of '#' and '.' into a list of 25 pixels in one color."""
+    """Turn 5 strings of 'X' and '.' into a list of 25 pixels in one color."""
     on = pack(color[0], color[1], color[2], level)
     frame = []
     for y, row in enumerate(rows):
         if SERPENTINE and y % 2 == 1:
             row = row[::-1]
-        frame.extend(on if ch == "#" else OFF for ch in row)
+        frame.extend(on if ch == "X" else OFF for ch in row)
     return frame
 
 def show(frame):

@@ -20,13 +20,13 @@ RESTART_WINDOW_MS = 3000   # ... all within this time
 TOTAL_MS = 25 * MINUTE_MS
 FLASH_END_MS = TOTAL_MS + (FLASHES * 2 - 1) * FLASH_MS   # ends on the last flash, which stays
 
-# The tick: 5 rows where '#' = lit.
+# The tick: 5 rows where 'X' = lit.
 TICK = [
     ".....",
-    "....#",
-    "...#.",
-    "#.#..",
-    ".#...",
+    "....X",
+    "...X.",
+    "X.X..",
+    ".X...",
 ]
 
 # Built once, so the loop only looks them up.

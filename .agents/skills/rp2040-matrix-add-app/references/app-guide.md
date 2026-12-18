@@ -46,15 +46,15 @@ every pass.
 ## Bitmaps
 
 Every 5×5 picture in an app is written the same way, so people can see its shape in the code and
-copy it to make their own. Use only `#` (lit) and `.` (off), one row per line:
+copy it to make their own. Use only `X` (lit) and `.` (off), one row per line:
 
 ```python
 HEART = [
-    ".#.#.",
-    "#####",
-    "#####",
-    ".###.",
-    "..#..",
+    ".X.X.",
+    "XXXXX",
+    "XXXXX",
+    ".XXX.",
+    "..X..",
 ]
 ```
 
@@ -66,10 +66,10 @@ number or an hour:
 FACES = [
     ("green", [                # smile
         ".....",
-        ".#.#.",
+        ".X.X.",
         ".....",
-        "#...#",
-        ".###.",
+        "X...X",
+        ".XXX.",
     ]),
 ]
 ```
@@ -78,7 +78,7 @@ FACES = [
 
 | Call | What it does |
 |---|---|
-| `ws2812.build_frame(rows, color, level=None)` | Turns 5 strings of 5 characters (`#` lit, `.` off) into a frame in one color. |
+| `ws2812.build_frame(rows, color, level=None)` | Turns 5 strings of 5 characters (`X` lit, `.` off) into a frame in one color. |
 | `ws2812.pack(r, g, b, level=None)` | One pixel value, for frames built pixel by pixel. |
 | `ws2812.show(frame)` | Sends a frame to the LEDs. A frame is a list of 25 pixel values. |
 | `ws2812.OFF` | The value of a dark pixel. |
@@ -141,21 +141,21 @@ import ws2812
 COLOR = (0, 255, 0)      # (R, G, B)
 DELAY_MS = 200           # time per frame
 
-# Each frame: its name, then 5 rows where '#' = lit.
+# Each frame: its name, then 5 rows where 'X' = lit.
 FRAMES = [
     ("down", [
-        "#....",
-        ".#...",
-        "..#..",
-        "...#.",
-        "....#",
+        "X....",
+        ".X...",
+        "..X..",
+        "...X.",
+        "....X",
     ]),
     ("up", [
-        "....#",
-        "...#.",
-        "..#..",
-        ".#...",
-        "#....",
+        "....X",
+        "...X.",
+        "..X..",
+        ".X...",
+        "X....",
     ]),
 ]
 
@@ -176,21 +176,21 @@ import touch
 
 COLOR = (255, 255, 0)
 
-# Each frame: its name, then 5 rows where '#' = lit.
+# Each frame: its name, then 5 rows where 'X' = lit.
 FRAMES = [
     ("diamond", [
-        "..#..",
-        ".###.",
-        "#####",
-        ".###.",
-        "..#..",
+        "..X..",
+        ".XXX.",
+        "XXXXX",
+        ".XXX.",
+        "..X..",
     ]),
     ("cross", [
-        "#...#",
-        ".#.#.",
-        "..#..",
-        ".#.#.",
-        "#...#",
+        "X...X",
+        ".X.X.",
+        "..X..",
+        ".X.X.",
+        "X...X",
     ]),
 ]
 
@@ -239,7 +239,7 @@ STEP_MS = 150                        # time between frames while running
 IDLE = [                             # frame shown while stopped
     ".....",
     ".....",
-    "..#..",
+    "..X..",
     ".....",
     ".....",
 ]

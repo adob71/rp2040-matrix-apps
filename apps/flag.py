@@ -6,13 +6,13 @@ DEBUG = False                  # True prints touch values over USB serial
 
 RED = (255, 0, 0)   # (R, G, B)
 
-# The flag: 5 rows where '#' = lit.
+# The flag: 5 rows where 'X' = lit.
 FLAG = [
-    ".#...",
-    ".##..",
-    ".###.",
-    ".##..",
-    ".#...",
+    ".X...",
+    ".XX..",
+    ".XXX.",
+    ".XX..",
+    ".X...",
 ]
 
 frames = [ws2812.BLANK,                       # 0 = blank

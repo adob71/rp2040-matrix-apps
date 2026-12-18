@@ -11,28 +11,28 @@ COLORS = {
     "red": (255, 0, 0),
 }
 
-# Each face: color name, then 5 rows where '#' = lit.
+# Each face: color name, then 5 rows where 'X' = lit.
 FACES = [
     ("green", [                # smile
         ".....",
-        ".#.#.",
+        ".X.X.",
         ".....",
-        "#...#",
-        ".###.",
+        "X...X",
+        ".XXX.",
     ]),
     ("yellow", [               # neutral
         ".....",
-        ".#.#.",
+        ".X.X.",
         ".....",
-        "#####",
+        "XXXXX",
         ".....",
     ]),
     ("red", [                  # frown
         ".....",
-        ".#.#.",
+        ".X.X.",
         ".....",
-        ".###.",
-        "#...#",
+        ".XXX.",
+        "X...X",
     ]),
 ]
 

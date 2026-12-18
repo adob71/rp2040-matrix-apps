@@ -104,7 +104,7 @@ def make_modules(rec):
 
     def build_frame(rows, color, level=None):
         on = pack(color[0], color[1], color[2], level)
-        return [on if ch == "#" else w.OFF for row in rows for ch in row]
+        return [on if ch == "X" else w.OFF for row in rows for ch in row]
 
     w.pack, w.build_frame, w.show = pack, build_frame, rec.record
 
