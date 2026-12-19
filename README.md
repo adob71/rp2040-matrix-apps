@@ -45,6 +45,7 @@ Press BOOT to step through the apps in this order.
 | pomodoro | 25-minute focus timer | <img src="preview/pomodoro.gif" width="100"> | |
 | rain | Matrix rain | <img src="preview/rain.gif" width="100"> | [▶️](demo/rain.gif) |
 | symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="100"> | |
+| tree | Xmas tree | <img src="preview/tree.gif" width="100"> | |
 
 ## Developers
 

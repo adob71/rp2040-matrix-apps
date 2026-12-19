@@ -41,6 +41,7 @@ APPS = {
     "pomodoro": dict(ms=29000, set=dict(MINUTE_MS=1000, COLOR=(235, 60, 20))),
     "rain": dict(ms=6000, seed=1),
     "symbol": dict(ms=2000, taps=[1000]),
+    "tree": dict(ms=2000),
 }
 
 BASE_LEVEL = 0.05   # the board's default brightness, shown as full color in the GIF
