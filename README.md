@@ -49,9 +49,9 @@ Press BOOT to step through the apps in this order.
 
 ## Developers
 
-This repo is built to be used with an AI coding agent that supports [Agent Skills](https://agentskills.io).
+This repo is built to be used with AI coding agents that support [Agent Skills](https://agentskills.io).
 
-Tested on macOS with these CLI coding agents:
+Tested on macOS with these AI coding agents:
 
 - Claude Code
 - GitHub Copilot
@@ -63,7 +63,7 @@ You also need a Mac, an RP2040-Matrix board and a USB Type-C data cable or adapt
 git clone https://github.com/adob71/rp2040-matrix-apps.git && cd rp2040-matrix-apps
 ```
 
-Open your agent in the repo and ask for what you want. It picks the matching skill:
+Open your AI coding agent in the repo and ask for what you want. It picks the matching skill:
 
 | Prompt | Skill |
 |---|---|
