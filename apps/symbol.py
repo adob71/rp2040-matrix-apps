@@ -2,7 +2,7 @@ import time
 import ws2812
 import touch
 
-SYMBOL = "cross"             # the symbol to show: "crescent", "cross", "diya", "star", "sun" or "wheel"
+SYMBOL = "sun"               # the symbol to show: "crescent", "cross", "diya", "star", "sun" or "wheel"
 COLOR = (160, 160, 160)      # (R, G, B) soft white
 
 # Each symbol: its name, then 5 rows where 'X' = lit.
