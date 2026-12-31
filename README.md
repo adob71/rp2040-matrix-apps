@@ -1,3 +1,8 @@
+<picture>
+  <source media="(min-width: 768px)" srcset="docs/banner.png">
+  <img src="" alt="">
+</picture>
+
 # RP2040-Matrix Apps
 
 Little apps for a little LED matrix computer
