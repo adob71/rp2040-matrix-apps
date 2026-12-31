@@ -36,7 +36,6 @@ Press BOOT to step through the apps in this order.
 | Name | Description | Preview | Demo |
 |---|---|---|---|
 | avatar | Touch to change the avatar | <img src="preview/avatar.gif" width="100"> | |
-| clock | Analog clock | <img src="preview/clock.gif" width="100"> | [▶️](demo/clock.gif) |
 | dice | Touch to roll a die | <img src="preview/dice.gif" width="100"> | |
 | emoji | Touch to change the emoji | <img src="preview/emoji.gif" width="100"> | |
 | flag | Touch to wave a flag | <img src="preview/flag.gif" width="100"> | |
