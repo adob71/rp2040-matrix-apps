@@ -110,10 +110,11 @@ whether it matches what they pictured. Adjust until they are happy.
 
 ## 6. Add the README row
 
-Add one row to the table under `## Apps` in `README.md`, at the alphabetical position:
+Add one row to the table under `## Apps` in `README.md`, at the alphabetical position, then
+renumber the `#` column so it counts 1, 2, 3 and so on from the top:
 
 ```markdown
-| traffic | Red, green and yellow lights in turn | <img src="preview/traffic.gif" width="100"> | |
+| 9 | traffic | Red, green and yellow lights in turn | <img src="preview/traffic.gif" width="72"> | |
 ```
 
 The description is short, starts with a capital letter, has no period and uses "Touch to ..." for
