@@ -42,7 +42,8 @@ Press BOOT to step through the apps in this order.
 | 5 | name | Name tag | <img src="preview/name.gif" width="72"> | [▶️](demo/name.gif) |
 | 6 | pomodoro | 25-minute focus timer | <img src="preview/pomodoro.gif" width="72"> | |
 | 7 | rain | Matrix rain | <img src="preview/rain.gif" width="72"> | [▶️](demo/rain.gif) |
-| 8 | symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="72"> | |
+| 8 | slot | Touch to spin the slot machine | <img src="preview/slot.gif" width="72"> | |
+| 9 | symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="72"> | |
 
 ## Developers
 
