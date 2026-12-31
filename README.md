@@ -56,9 +56,11 @@ This repo is built to be used with AI coding agents that support [Agent Skills](
 
 Tested on macOS with these AI coding agents:
 
-- Claude Code
-- GitHub Copilot
-- OpenAI Codex
+| # | Agent |
+|:---|:---|
+| 1 | Claude Code |
+| 2 | GitHub Copilot |
+| 3 | OpenAI Codex |
 
 You also need a Mac, an RP2040-Matrix board and a USB Type-C data cable or adapter.
 
@@ -68,11 +70,11 @@ git clone https://github.com/adob71/rp2040-matrix-apps.git && cd rp2040-matrix-a
 
 Open your AI coding agent in the repo and ask for what you want. It picks the matching skill:
 
-| Prompt | Skill |
-|:---|:---|
-| Set up my computer for this repo | `rp2040-matrix-setup` |
-| Deploy to my board | `rp2040-matrix-deploy` |
-| Add an app that shows a traffic light | `rp2040-matrix-add-app` |
+| # | Prompt | Skill |
+|:---|:---|:---|
+| 1 | Set up my computer for this repo | `rp2040-matrix-setup` |
+| 2 | Deploy to my board | `rp2040-matrix-deploy` |
+| 3 | Add an app that shows a traffic light | `rp2040-matrix-add-app` |
 
 No AI coding agent? The skills in `.agents/skills/` are plain step-by-step instructions you can follow by hand.
 
