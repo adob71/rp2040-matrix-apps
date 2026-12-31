@@ -8,12 +8,12 @@ DEBUG = False                  # True prints touch values and the avatar number 
 COLORS = {
     "cyan": (135, 222, 230),
     "yellow": (255, 235, 0),
-    "red": (255, 40, 0),
+    "gold": (255, 170, 0),
 }
 
 # Each avatar: color name, then 5 rows where 'X' = lit.
-# To add your own, copy a block and change the dots and the color.
 AVATARS = [
+    # polawarsaw
     ("cyan", [
         "X.X.X",
         "..X..",
@@ -21,19 +21,21 @@ AVATARS = [
         ".XXX.",
         "X...X",
     ]),
+    # ebenupton
+    ("gold", [
+        ".XXX.",
+        "..X..",
+        ".XXX.",
+        "..X..",
+        "XX.XX",
+    ]),
+    # adob71
     ("yellow", [
         ".XXX.",
         "X.X.X",
         ".....",
         ".X.X.",
         ".XXX.",
-    ]),
-    ("red", [
-        "X...X",
-        "XX.XX",
-        "XXXXX",
-        "..X..",
-        "XX.XX",
     ]),
 ]
 
