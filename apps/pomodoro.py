@@ -2,7 +2,7 @@ import time
 import ws2812
 import touch
 
-COLOR = (255, 30, 0)       # (R, G, B) tomato red for the focus minutes: no blue, a little green
+COLOR = (255, 60, 0)       # (R, G, B) tomato red for the focus minutes: no blue, some green
 BREAK_COLOR = (0, 255, 0)  # green for the break minutes
 LEVEL = 0.04               # brightness of the minutes still to come: soft on the eyes
 BLINK_LEVEL = 0.08         # brightness of the blinking LED, so it stands out

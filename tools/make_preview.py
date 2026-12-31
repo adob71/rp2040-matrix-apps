@@ -34,7 +34,7 @@ APPS = {
     "emoji":  dict(ms=3000, taps=[1000, 2000]),
     "heart":  dict(ms=1100),
     "name":   dict(ms=1840),
-    "pomodoro": dict(ms=36000, set=dict(MINUTE_MS=1000, COLOR=(235, 60, 20))),
+    "pomodoro": dict(ms=36000, set=dict(MINUTE_MS=1000)),
     "rain": dict(ms=6000, seed=1),
     "slot": dict(ms=16500, taps=[1000, 8600], seed=9),
     "symbol": dict(ms=2000, taps=[1000]),

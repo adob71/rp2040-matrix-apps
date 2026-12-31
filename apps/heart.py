@@ -2,7 +2,7 @@ import time
 import math
 import ws2812
 
-COLOR = (235, 60, 20)   # (R, G, B) red-orange like the picture
+COLOR = (255, 0, 0)     # (R, G, B) red, like the frown emoji
 MIN_LEVEL = 0.01        # brightness between beats (0.0 - 1.0)
 MAX_LEVEL = 0.08        # brightness at the peak of a beat, keep low
 CYCLE_MS = 1100         # length of one heartbeat cycle
