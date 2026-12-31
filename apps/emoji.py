@@ -15,7 +15,7 @@ COLORS = {
 EMOJIS = [
     # smile
     ("green", [
-        ".....",
+        ".X.X.",
         ".X.X.",
         ".....",
         "X...X",
@@ -23,7 +23,7 @@ EMOJIS = [
     ]),
     # neutral
     ("yellow", [
-        ".....",
+        ".X.X.",
         ".X.X.",
         ".....",
         "XXXXX",
@@ -31,7 +31,7 @@ EMOJIS = [
     ]),
     # frown
     ("red", [
-        ".....",
+        ".X.X.",
         ".X.X.",
         ".....",
         ".XXX.",
