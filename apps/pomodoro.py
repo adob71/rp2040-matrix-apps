@@ -2,60 +2,71 @@ import time
 import ws2812
 import touch
 
-COLOR = (255, 30, 0)       # (R, G, B) tomato red: no blue, a little green
+COLOR = (255, 30, 0)       # (R, G, B) tomato red for the focus minutes: no blue, a little green
+BREAK_COLOR = (0, 255, 0)  # green for the break minutes
 LEVEL = 0.04               # brightness of the minutes still to come: soft on the eyes
 BLINK_LEVEL = 0.08         # brightness of the blinking LED, so it stands out
-DONE_COLOR = (0, 255, 0)   # green tick when the time is up
-MINUTE_MS = 60_000         # one LED goes out per minute: 25 LEDs = 25 minutes
+MINUTE_MS = 60_000         # one LED goes out per minute
+FOCUS_MINUTES = 25         # all 25 LEDs
+BREAK_MINUTES = 5          # the top row
 BLINK_MS = 1000            # the next LED to go out blinks once per second
-FLASHES = 3                # times the tick flashes when the time is up, the last one stays on
-FLASH_MS = BLINK_MS // 2   # time the tick is on, then off: the same pace as the blinking LED
+FLASHES = 3                # times the finished LEDs flash before the next part starts
+FLASH_MS = BLINK_MS // 2   # time the LEDs are on, then off: the same pace as the blinking LED
 
-TOTAL_MS = 25 * MINUTE_MS
-FLASH_END_MS = TOTAL_MS + (FLASHES * 2 - 1) * FLASH_MS   # ends on the last flash, which stays
+# One cycle: focus, flash, break, flash, then focus again. A touch starts a new focus.
+FOCUS_MS = FOCUS_MINUTES * MINUTE_MS
+BREAK_MS = BREAK_MINUTES * MINUTE_MS
+FLASH_TOTAL_MS = FLASHES * 2 * FLASH_MS
+BREAK_START_MS = FOCUS_MS + FLASH_TOTAL_MS
+CYCLE_MS = BREAK_START_MS + BREAK_MS + FLASH_TOTAL_MS
 
-# The tick: 5 rows where 'X' = lit.
-TICK = [
-    ".....",
-    "....X",
-    "...X.",
-    "X.X..",
-    ".X...",
-]
+
+def leds(color, level):
+    return ws2812.pack(color[0], color[1], color[2], level)
+
 
 # Built once, so the loop only looks them up.
-on = ws2812.pack(COLOR[0], COLOR[1], COLOR[2], LEVEL)
-blink_on = ws2812.pack(COLOR[0], COLOR[1], COLOR[2], BLINK_LEVEL)
-tick = ws2812.build_frame(TICK, DONE_COLOR)
+focus_on = leds(COLOR, LEVEL)
+focus_blink = leds(COLOR, BLINK_LEVEL)
+break_on = leds(BREAK_COLOR, LEVEL)
+break_blink = leds(BREAK_COLOR, BLINK_LEVEL)
+focus_full = [focus_on] * FOCUS_MINUTES + [ws2812.OFF] * (25 - FOCUS_MINUTES)
+break_full = [break_on] * BREAK_MINUTES + [ws2812.OFF] * (25 - BREAK_MINUTES)
 
 
-def countdown_frame(elapsed):
-    gone = elapsed // MINUTE_MS            # LEDs already out, from the top left
+def countdown_frame(elapsed, minutes, on, blink_on):
+    gone = elapsed // MINUTE_MS                # LEDs already out, from the top left
     lit = elapsed % BLINK_MS < BLINK_MS // 2   # on for the first half of each second
-    return [ws2812.OFF] * gone + [blink_on if lit else ws2812.OFF] + [on] * (24 - gone)
+    return ([ws2812.OFF] * gone + [blink_on if lit else ws2812.OFF]
+            + [on] * (minutes - 1 - gone) + [ws2812.OFF] * (25 - minutes))
+
+
+def flash_frame(elapsed, full):
+    return full if elapsed // FLASH_MS % 2 == 0 else ws2812.BLANK
+
+
+def frame_at(t):
+    # t = time since the start of the current cycle
+    if t < FOCUS_MS:
+        return countdown_frame(t, FOCUS_MINUTES, focus_on, focus_blink)
+    if t < BREAK_START_MS:
+        return flash_frame(t - FOCUS_MS, focus_full)
+    if t < BREAK_START_MS + BREAK_MS:
+        return countdown_frame(t - BREAK_START_MS, BREAK_MINUTES, break_on, break_blink)
+    return flash_frame(t - BREAK_START_MS - BREAK_MS, break_full)
 
 
 start = time.ticks_ms()                    # starts right away
-ws2812.show(countdown_frame(0))
+ws2812.show(frame_at(0))
 pad = touch.Touch()                        # about a second: keep fingers off the pads
-finished = False
 
 while True:
     now = time.ticks_ms()
-    tapped = pad.tapped()                  # read every pass, so touches before the end are dropped
-    if tapped and finished:                # once the tick stays on, a touch starts a new 25 minutes
+    if pad.tapped():                       # a touch starts a new 25 minutes at any time
         start = now
-        finished = False
-
-    if not finished:
-        elapsed = time.ticks_diff(now, start)
-        if elapsed < TOTAL_MS:
-            ws2812.show(countdown_frame(elapsed))
-        elif elapsed < FLASH_END_MS:
-            flash_on = (elapsed - TOTAL_MS) // FLASH_MS % 2 == 0
-            ws2812.show(tick if flash_on else ws2812.BLANK)
-        else:
-            ws2812.show(tick)              # stays on the tick until a restart
-            finished = True
-
+    t = time.ticks_diff(now, start)
+    if t >= CYCLE_MS:                      # next cycle: move the start, so it runs for days
+        start = time.ticks_add(start, CYCLE_MS)
+        t -= CYCLE_MS
+    ws2812.show(frame_at(t))
     time.sleep_ms(touch.POLL_MS)
