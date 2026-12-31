@@ -9,11 +9,11 @@ This project runs on the [Waveshare RP2040-Matrix](https://www.waveshare.com/rp2
 ## Development Board
 
 | Front | Back |
-|:---:|:---:|
+|:---|:---|
 | <img src="docs/rp2040-matrix-front.png" width="206"> | <img src="docs/rp2040-matrix-back.png" width="206"> |
 
 | # | Description |
-|---|---|
+|:---|:---|
 | 1 | USB Type-C connector |
 | 2 | 5×5 RGB LED matrix |
 | 3 | Touch pads (GP8–GP14) |
@@ -24,7 +24,7 @@ This project runs on the [Waveshare RP2040-Matrix](https://www.waveshare.com/rp2
 ## Controls
 
 | Control | Description |
-|---|---|
+|:---|:---|
 | Touch pads (GP8–GP14) | Touch the pads inside the yellow outline to control apps that react to touch. |
 | BOOT button | Press to switch to the next app; after the last one it starts over. |
 | RESET button | Press to restart the board; it starts again on the same app. |
@@ -34,7 +34,7 @@ This project runs on the [Waveshare RP2040-Matrix](https://www.waveshare.com/rp2
 Press BOOT to step through the apps in this order.
 
 | # | Name | Description | Preview | Demo |
-|---|---|---|---|---|
+|:---|:---|:---|:---|:---|
 | 1 | avatar | Touch to change the avatar | <img src="preview/avatar.gif" width="72"> | |
 | 2 | dice | Touch to roll a die | <img src="preview/dice.gif" width="72"> | |
 | 3 | emoji | Touch to change the emoji | <img src="preview/emoji.gif" width="72"> | |
@@ -63,7 +63,7 @@ git clone https://github.com/adob71/rp2040-matrix-apps.git && cd rp2040-matrix-a
 Open your AI coding agent in the repo and ask for what you want. It picks the matching skill:
 
 | Prompt | Skill |
-|---|---|
+|:---|:---|
 | Set up my computer for this repo | `rp2040-matrix-setup` |
 | Deploy to my board | `rp2040-matrix-deploy` |
 | Add an app that shows a traffic light | `rp2040-matrix-add-app` |
