@@ -8,6 +8,7 @@ COLORS = [(255, 0, 0), (0, 255, 0), (0, 0, 255)]   # (R, G, B) red, green and bl
 SCORE_COLOR = (160, 160, 160)                      # soft white digits
 
 CREDITS = 9                  # credits at the start of a game; a spin costs 1, a win gives 1 back
+WIN_CHANCE = 0.10            # chance that a spin wins (0.0 - 1.0)
 START_MS = 40                # time per step when a spin starts (fast)
 END_MS = 300                 # time per step when the last reel stops (slow)
 SPIN_STEPS = 18              # steps before the first reel stops
@@ -24,6 +25,7 @@ PAY_ROW = 2                  # the middle row: 3 of a color here wins
 colors = [ws2812.pack(*c) for c in COLORS]
 digits = [text.build_frame(str(n), SCORE_COLOR, level=ws2812.BRIGHTNESS) for n in range(10)]
 total_steps = SPIN_STEPS + STOP_GAP * (len(REELS) - 1)
+pay_index = ROWS.index(PAY_ROW)                   # where the pay row is in each reel
 
 # Each reel: the color number (0-2) shown in each of its rows, top to bottom.
 reels = [[random.randrange(len(COLORS)) for row in ROWS] for column in REELS]
@@ -38,6 +40,16 @@ def draw(pay_row_on=True):
     ws2812.show(frame)
 
 
+def choose_pay_line():
+    # Decide the result before the spin, like a real slot machine; the reels only show it.
+    if random.random() < WIN_CHANCE:
+        return [random.randrange(len(COLORS))] * len(REELS)       # 3 of one color
+    while True:
+        line = [random.randrange(len(COLORS)) for reel in REELS]
+        if line.count(line[0]) != len(line):                    # anything but 3 of a kind
+            return line
+
+
 credits = CREDITS
 ws2812.show(digits[credits])                      # show the score before the touch calibration
 pad = touch.Touch()                               # learns untouched levels: keep fingers off
@@ -45,6 +57,7 @@ pad = touch.Touch()                               # learns untouched levels: kee
 state = "score"                                   # "score", "spinning" or "result"
 step = 0
 won = False
+pay_line = []                                     # the colors the pay row will stop on
 phase = 0                                         # which flash phase is shown
 last = time.ticks_ms()
 
@@ -58,6 +71,7 @@ while True:
             ws2812.show(digits[credits])
         elif tapped:
             credits -= 1                          # a spin costs 1 credit
+            pay_line = choose_pay_line()
             state = "spinning"
             step = 0
             last = now
@@ -67,13 +81,17 @@ while True:
         if time.ticks_diff(now, last) >= wait:
             last = now
             for i, reel in enumerate(reels):
-                if step < SPIN_STEPS + STOP_GAP * i:                 # this reel still turns
-                    reel.insert(0, random.randrange(len(COLORS)))    # a new color comes in at the top
+                stop = SPIN_STEPS + STOP_GAP * i                     # the step this reel stops at
+                if step < stop:                                      # this reel still turns
+                    if step == stop - 1 - pay_index:
+                        color = pay_line[i]           # lands on the pay row when the reel stops
+                    else:
+                        color = random.randrange(len(COLORS))
+                    reel.insert(0, color)                            # a new color comes in at the top
                     reel.pop()                                       # and the bottom one rolls away
             step += 1
             draw()
             if step == total_steps:
-                pay_line = [reel[ROWS.index(PAY_ROW)] for reel in reels]
                 won = pay_line.count(pay_line[0]) == len(pay_line)   # 3 of the same color
                 if won:
                     credits += 1                  # a win gives 1 credit
