@@ -10,7 +10,7 @@ This project runs on the [Waveshare RP2040-Matrix](https://www.waveshare.com/rp2
 
 | Front | Back |
 |:---:|:---:|
-| <img src="docs/rp2040-matrix-front.png" width="300"> | <img src="docs/rp2040-matrix-back.png" width="300"> |
+| <img src="docs/rp2040-matrix-front.png" width="206"> | <img src="docs/rp2040-matrix-back.png" width="206"> |
 
 | # | Description |
 |---|---|
@@ -35,14 +35,14 @@ Press BOOT to step through the apps in this order.
 
 | Name | Description | Preview | Demo |
 |---|---|---|---|
-| avatar | Touch to change the avatar | <img src="preview/avatar.gif" width="100"> | |
-| dice | Touch to roll a die | <img src="preview/dice.gif" width="100"> | |
-| emoji | Touch to change the emoji | <img src="preview/emoji.gif" width="100"> | |
-| heart | Beating heart | <img src="preview/heart.gif" width="100"> | [▶️](demo/heart.gif) |
-| name | Name tag | <img src="preview/name.gif" width="100"> | [▶️](demo/name.gif) |
-| pomodoro | 25-minute focus timer | <img src="preview/pomodoro.gif" width="100"> | |
-| rain | Matrix rain | <img src="preview/rain.gif" width="100"> | [▶️](demo/rain.gif) |
-| symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="100"> | |
+| avatar | Touch to change the avatar | <img src="preview/avatar.gif" width="72"> | |
+| dice | Touch to roll a die | <img src="preview/dice.gif" width="72"> | |
+| emoji | Touch to change the emoji | <img src="preview/emoji.gif" width="72"> | |
+| heart | Beating heart | <img src="preview/heart.gif" width="72"> | [▶️](demo/heart.gif) |
+| name | Name tag | <img src="preview/name.gif" width="72"> | [▶️](demo/name.gif) |
+| pomodoro | 25-minute focus timer | <img src="preview/pomodoro.gif" width="72"> | |
+| rain | Matrix rain | <img src="preview/rain.gif" width="72"> | [▶️](demo/rain.gif) |
+| symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="72"> | |
 
 ## Developers
 
