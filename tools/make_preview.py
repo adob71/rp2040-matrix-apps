@@ -32,7 +32,6 @@ APPS = {
     "avatar": dict(ms=3000, taps=[1000, 2000]),
     "dice":   dict(ms=4000, taps=[800, 2800]),
     "emoji":  dict(ms=3000, taps=[1000, 2000]),
-    "flag":   dict(ms=2000, taps=[1000]),
     "heart":  dict(ms=1100),
     "name":   dict(ms=1840),
     "pomodoro": dict(ms=29000, set=dict(MINUTE_MS=1000, COLOR=(235, 60, 20))),
