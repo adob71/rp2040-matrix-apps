@@ -2,7 +2,7 @@ import time
 import ws2812
 import touch
 
-DEBUG = False                  # True prints touch values and the face number over USB serial
+DEBUG = False                  # True prints touch values and the emoji number over USB serial
 
 # Colors by name. Add your own: "name": (R, G, B)
 COLORS = {
@@ -11,23 +11,26 @@ COLORS = {
     "red": (255, 0, 0),
 }
 
-# Each face: color name, then 5 rows where 'X' = lit.
-FACES = [
-    ("green", [                # smile
+# Each emoji: color name, then 5 rows where 'X' = lit.
+EMOJIS = [
+    # smile
+    ("green", [
         ".....",
         ".X.X.",
         ".....",
         "X...X",
         ".XXX.",
     ]),
-    ("yellow", [               # neutral
+    # neutral
+    ("yellow", [
         ".....",
         ".X.X.",
         ".....",
         "XXXXX",
         ".....",
     ]),
-    ("red", [                  # frown
+    # frown
+    ("red", [
         ".....",
         ".X.X.",
         ".....",
@@ -36,7 +39,7 @@ FACES = [
     ]),
 ]
 
-frames = [ws2812.build_frame(rows, COLORS[name]) for name, rows in FACES]
+frames = [ws2812.build_frame(rows, COLORS[name]) for name, rows in EMOJIS]
 
 index = 0                             # start with the smile
 ws2812.show(frames[index])
@@ -47,6 +50,6 @@ while True:
         index = (index + 1) % len(frames)
         ws2812.show(frames[index])
         if DEBUG:
-            print("face", index)
+            print("emoji", index)
 
     time.sleep_ms(touch.POLL_MS)
