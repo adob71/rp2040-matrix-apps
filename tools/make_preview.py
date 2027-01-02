@@ -5,8 +5,8 @@ replaced by stand-ins with a fake clock that record every frame the app
 shows, so the app's own code decides what the GIF contains.
 
 Usage:
-    .venv/bin/python tools/make_preview.py emoji        # apps/emoji.py -> preview/emoji.gif
-    .venv/bin/python tools/make_preview.py emoji dice   # several apps
+    .venv/bin/python tools/make_preview.py avatar       # apps/avatar.py -> preview/avatar.gif
+    .venv/bin/python tools/make_preview.py avatar dice  # several apps
     .venv/bin/python tools/make_preview.py all          # every app in APPS below
 """
 import random
@@ -31,7 +31,6 @@ sys.path.insert(0, str(ROOT / "lib"))
 APPS = {
     "avatar": dict(ms=3000, taps=[1000, 2000]),
     "dice":   dict(ms=4000, taps=[800, 2800]),
-    "emoji":  dict(ms=3000, taps=[1000, 2000]),
     "heart":  dict(ms=1100),
     "name":   dict(ms=1840),
     "pomodoro": dict(ms=36000, set=dict(MINUTE_MS=1000)),
