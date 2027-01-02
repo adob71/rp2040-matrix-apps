@@ -114,11 +114,12 @@ Add one row to the table under `## Apps` in `README.md`, at the alphabetical pos
 renumber the `#` column so it counts 1, 2, 3 and so on from the top:
 
 ```markdown
-| 9 | traffic | Red, green and yellow lights in turn | <img src="preview/traffic.gif" width="72"> | |
+| 9 | traffic | Fun | Red, green and yellow lights in turn | <img src="preview/traffic.gif" width="72"> | |
 ```
 
-The description is short, starts with a capital letter, has no period and uses "Touch to ..." for
-apps that react to touch. Leave the Demo column empty.
+The category is `Fun` by default. The category is `Productivity` only for an app that helps you
+work, such as `pomodoro` and `status`. The description is short, starts with a capital letter, has no period
+and uses "Touch to ..." for apps that react to touch. Leave the Demo column empty.
 
 ## 7. Report and hand over
 

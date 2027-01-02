@@ -38,17 +38,17 @@ This project runs on the [Waveshare RP2040-Matrix](https://www.waveshare.com/rp2
 
 Press BOOT to step through the apps in this order.
 
-| # | Name | Description | Preview | Demo |
-|:---|:---|:---|:---|:---|
-| 1 | avatar | Touch to change the avatar | <img src="preview/avatar.gif" width="72"> | |
-| 2 | dice | Touch to roll a die | <img src="preview/dice.gif" width="72"> | |
-| 3 | heart | Beating heart | <img src="preview/heart.gif" width="72"> | [▶️](demo/heart.gif) |
-| 4 | name | Name tag | <img src="preview/name.gif" width="72"> | [▶️](demo/name.gif) |
-| 5 | pomodoro | 25-minute focus, 5-minute break | <img src="preview/pomodoro.gif" width="72"> | |
-| 6 | rain | Matrix rain | <img src="preview/rain.gif" width="72"> | [▶️](demo/rain.gif) |
-| 7 | slot | Touch to spin the slot machine | <img src="preview/slot.gif" width="72"> | |
-| 8 | status | Touch to set your status | <img src="preview/status.gif" width="72"> | |
-| 9 | symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="72"> | |
+| # | Name | Category | Description | Preview | Demo |
+|:---|:---|:---|:---|:---|:---|
+| 1 | avatar | Fun | Touch to change the avatar | <img src="preview/avatar.gif" width="72"> | |
+| 2 | dice | Fun | Touch to roll a die | <img src="preview/dice.gif" width="72"> | |
+| 3 | heart | Fun | Beating heart | <img src="preview/heart.gif" width="72"> | [▶️](demo/heart.gif) |
+| 4 | name | Fun | Name tag | <img src="preview/name.gif" width="72"> | [▶️](demo/name.gif) |
+| 5 | pomodoro | Productivity | 25-minute focus, 5-minute break | <img src="preview/pomodoro.gif" width="72"> | |
+| 6 | rain | Fun | Matrix rain | <img src="preview/rain.gif" width="72"> | [▶️](demo/rain.gif) |
+| 7 | slot | Fun | Touch to spin the slot machine | <img src="preview/slot.gif" width="72"> | |
+| 8 | status | Productivity | Touch to set your status | <img src="preview/status.gif" width="72"> | |
+| 9 | symbol | Fun | Touch to show a symbol | <img src="preview/symbol.gif" width="72"> | |
 
 ## Developers
 
