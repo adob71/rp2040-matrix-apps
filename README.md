@@ -47,7 +47,8 @@ Press BOOT to step through the apps in this order.
 | 5 | pomodoro | 25-minute focus, 5-minute break | <img src="preview/pomodoro.gif" width="72"> | |
 | 6 | rain | Matrix rain | <img src="preview/rain.gif" width="72"> | [▶️](demo/rain.gif) |
 | 7 | slot | Touch to spin the slot machine | <img src="preview/slot.gif" width="72"> | |
-| 8 | symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="72"> | |
+| 8 | status | Touch to set your status | <img src="preview/status.gif" width="72"> | |
+| 9 | symbol | Touch to show a symbol | <img src="preview/symbol.gif" width="72"> | |
 
 ## Developers
 

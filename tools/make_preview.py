@@ -36,6 +36,7 @@ APPS = {
     "pomodoro": dict(ms=36000, set=dict(MINUTE_MS=1000)),
     "rain": dict(ms=6000, seed=1),
     "slot": dict(ms=16500, taps=[1000, 8600], seed=9),
+    "status": dict(ms=4000, taps=[1000, 2000, 3000]),
     "symbol": dict(ms=2000, taps=[1000]),
 }
 
